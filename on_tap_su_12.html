@@ -1,0 +1,3607 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Lịch Sử 12 — Trắc Nghiệm &amp; Đúng/Sai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #f6f3eb;
+  --surface: #ffffff;
+  --surface-alt: #fbf9f5;
+  --border: #e4ded0;
+  --border-strong: #cfc6b4;
+  --ink: #1f242d;
+  --ink-muted: #5b6370;
+  --accent: #991b1b;
+  --accent-soft: #fef2f2;
+  --accent-border: #fecaca;
+
+  --green: #15803d;
+  --green-solid: #16a34a;
+  --green-bg: #dcfce7;
+  --green-border: #22c55e;
+
+  --red: #b91c1c;
+  --red-solid: #dc2626;
+  --red-bg: #fee2e2;
+  --red-border: #ef4444;
+
+  --amber: #b45309;
+  --amber-bg: #fef3c7;
+  --amber-border: #f59e0b;
+
+  --shadow-sm: 0 1px 2px rgba(20, 20, 20, 0.05);
+  --shadow-md: 0 6px 20px rgba(31, 36, 45, 0.07);
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-badge {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.stats-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stat-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.stat-chip .stat-label {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.stat-chip.stat-green {
+  background: var(--green-bg);
+  border-color: #bbf7d0;
+  color: var(--green);
+}
+
+.stat-chip.stat-green .stat-label {
+  color: var(--green);
+}
+
+.stat-chip.stat-red {
+  background: var(--red-bg);
+  border-color: #fecaca;
+  color: var(--red);
+}
+
+.stat-chip.stat-red .stat-label {
+  color: var(--red);
+}
+
+.progress-track {
+  height: 4px;
+  width: 100%;
+  background: #ece7dc;
+  display: flex;
+  overflow: hidden;
+}
+
+.progress-fill-correct {
+  height: 100%;
+  background: var(--green-solid);
+  width: 0%;
+  transition: width 0.25s ease;
+}
+
+.progress-fill-wrong {
+  height: 100%;
+  background: var(--red-solid);
+  width: 0%;
+  transition: width 0.25s ease;
+}
+
+/* Toolbar */
+.toolbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.15s ease;
+}
+
+.tab:hover {
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.tab.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.tab-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ebe6da;
+  color: var(--ink);
+}
+
+.tab.active .tab-count {
+  background: var(--accent);
+  color: #fff;
+}
+
+.tab-count-wrong {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.segmented {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-alt);
+  border-color: #aba08c;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-secondary.is-on {
+  background: #1f242d;
+  color: #fff;
+  border-color: #1f242d;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #7f1d1d;
+  border-color: #7f1d1d;
+}
+
+.btn-outline-danger {
+  border-color: #fca5a5;
+  color: var(--red);
+  background: #fff;
+}
+
+.btn-outline-danger:hover {
+  background: var(--red-bg);
+  border-color: var(--red-border);
+}
+
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.btn-ghost:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Main layout */
+.workspace {
+  max-width: 1280px;
+  margin: 22px auto 56px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.workspace.full-width {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Nav Panel */
+.nav-panel {
+  position: sticky;
+  top: 86px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.nav-panel-head h2 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.nav-panel-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.nav-grid.nav-grid-p2 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.nav-item {
+  position: relative;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 7px 2px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: all 0.12s ease;
+}
+
+.nav-item:hover {
+  border-color: var(--ink-muted);
+}
+
+.nav-item.is-active {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.nav-item.status-correct {
+  background: var(--green-bg);
+  border-color: var(--green-border);
+  color: var(--green);
+}
+
+.nav-item.status-wrong {
+  background: var(--red-bg);
+  border-color: var(--red-border);
+  color: var(--red);
+}
+
+.nav-item.status-partial {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+  color: var(--amber);
+}
+
+.mini-dots {
+  display: flex;
+  gap: 2px;
+}
+
+.mini-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #d5cfc0;
+}
+
+.mini-dot.g { background: var(--green-solid); }
+.mini-dot.r { background: var(--red-solid); }
+
+.nav-legend {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.nav-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.dot-green { background: var(--green-solid); }
+.dot-red { background: var(--red-solid); }
+.dot-amber { background: var(--amber-border); }
+.dot-idle { background: #d5cfc0; }
+
+.shortcut-hint {
+  margin-top: 10px;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  margin: 0 1px;
+}
+
+/* Stage & Question Cards */
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-md);
+  transition: border-color 0.2s ease;
+}
+
+.q-card.card-correct {
+  border-color: var(--green-border);
+}
+
+.q-card.card-wrong {
+  border-color: var(--red-border);
+}
+
+.q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.q-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.q-num {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.q-pos {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.q-status {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.q-status.idle {
+  background: var(--bg);
+  color: var(--ink-muted);
+}
+
+.q-status.correct {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.q-status.wrong {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.q-stem {
+  margin: 0 0 18px;
+  font-size: 1.07rem;
+  font-weight: 600;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.q-stem strong {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Part I Options */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: #9e937e;
+  background: #f5f1e7;
+  transform: translateY(-1px);
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.option-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.opt-letter {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #ece7dc;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.opt-text {
+  padding-top: 2px;
+}
+
+.opt-tag {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  align-self: center;
+}
+
+/* Correct / Wrong option highlights */
+.option-btn.is-correct {
+  background: var(--green-bg);
+  border-color: var(--green-solid);
+  color: #14532d;
+}
+
+.option-btn.is-correct .opt-letter {
+  background: var(--green-solid);
+  color: #fff;
+}
+
+.option-btn.is-correct .opt-tag {
+  background: var(--green-solid);
+  color: #fff;
+}
+
+.option-btn.is-wrong {
+  background: var(--red-bg);
+  border-color: var(--red-solid);
+  color: #7f1d1d;
+}
+
+.option-btn.is-wrong .opt-letter {
+  background: var(--red-solid);
+  color: #fff;
+}
+
+.option-btn.is-wrong .opt-tag {
+  background: var(--red-solid);
+  color: #fff;
+}
+
+/* Feedback Banner */
+.feedback-banner {
+  margin-top: 16px;
+  padding: 12px 15px;
+  border-radius: 11px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.feedback-banner.fb-correct {
+  background: var(--green-bg);
+  border: 1px solid #86efac;
+  color: #14532d;
+}
+
+.feedback-banner.fb-wrong {
+  background: var(--red-bg);
+  border: 1px solid #fca5a5;
+  color: #7f1d1d;
+}
+
+.feedback-banner strong {
+  font-weight: 800;
+}
+
+/* Part II Source & Statements */
+.p2-intro {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.source-box {
+  margin: 0 0 18px;
+  padding: 15px 18px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
+  font-size: 0.93rem;
+  line-height: 1.72;
+  color: #272d38;
+}
+
+.source-box p {
+  margin: 0 0 8px;
+}
+
+.source-box p:last-child {
+  margin-bottom: 0;
+}
+
+.source-cite {
+  margin-top: 8px !important;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.data-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 10px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  font-size: 0.88rem;
+  background: #fff;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid var(--border-strong);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  background: #f1ece1;
+  font-weight: 700;
+}
+
+.stmt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stmt-row {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.15s ease;
+}
+
+.stmt-row.stmt-correct {
+  background: var(--green-bg);
+  border-color: var(--green-solid);
+}
+
+.stmt-row.stmt-wrong {
+  background: var(--red-bg);
+  border-color: var(--red-solid);
+}
+
+.stmt-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.stmt-text-wrap {
+  display: flex;
+  gap: 8px;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.stmt-key {
+  font-weight: 800;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.stmt-row.stmt-correct .stmt-key {
+  color: var(--green);
+}
+
+.stmt-row.stmt-wrong .stmt-key {
+  color: var(--red);
+}
+
+.tf-buttons {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.tf-btn {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-strong);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.tf-btn:hover:not(:disabled) {
+  border-color: #6b7280;
+  background: #f3f4f6;
+}
+
+.tf-btn:disabled {
+  cursor: default;
+}
+
+.tf-btn.tf-is-correct {
+  background: var(--green-solid);
+  border-color: var(--green-solid);
+  color: #fff;
+}
+
+.tf-btn.tf-is-wrong {
+  background: var(--red-solid);
+  border-color: var(--red-solid);
+  color: #fff;
+}
+
+.stmt-feedback {
+  font-size: 0.84rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stmt-feedback.ok {
+  color: var(--green);
+}
+
+.stmt-feedback.bad {
+  color: var(--red);
+}
+
+.stmt-answer-pill {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--green-solid);
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+/* Single question pager */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pager-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Empty & Essay Cards */
+.empty-card,
+.essay-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.empty-card {
+  text-align: center;
+}
+
+.empty-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.empty-card p {
+  margin: 0 0 16px;
+  color: var(--ink-muted);
+}
+
+.essay-card h2 {
+  margin: 0 0 16px;
+  font-size: 1.15rem;
+  color: var(--accent);
+}
+
+.essay-topic {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.essay-topic:last-child {
+  margin-bottom: 0;
+}
+
+.essay-topic h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.essay-topic ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.essay-topic li {
+  margin: 5px 0;
+}
+
+.section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+@media (max-width: 920px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nav-panel {
+    position: static;
+  }
+
+  .nav-grid {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    max-height: 200px;
+  }
+
+  .nav-grid.nav-grid-p2 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .q-card {
+    padding: 16px;
+  }
+
+  .stmt-top {
+    flex-direction: column;
+  }
+
+  .tf-buttons {
+    width: 100%;
+  }
+
+  .tf-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .nav-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">LỊCH SỬ 12</span>
+        <div>
+          <h1>Đề Cương Ôn Tập Cuối Học Kì I</h1>
+          <p class="subtitle">Năm học 2026 – 2027 • Chấm điểm tức thì từng câu</p>
+        </div>
+      </div>
+
+      <div class="stats-bar" aria-live="polite">
+        <div class="stat-chip stat-neutral">
+          <span class="stat-label">Đã làm</span>
+          <strong id="stat-done">0/157</strong>
+        </div>
+        <div class="stat-chip stat-green">
+          <span class="stat-label">Đúng</span>
+          <strong id="stat-correct">0</strong>
+        </div>
+        <div class="stat-chip stat-red">
+          <span class="stat-label">Sai</span>
+          <strong id="stat-wrong">0</strong>
+        </div>
+        <div class="stat-chip stat-rate">
+          <span class="stat-label">Tỉ lệ</span>
+          <strong id="stat-accuracy">0%</strong>
+        </div>
+        <button type="button" id="btn-reset-all" class="btn btn-outline-danger" title="Xóa toàn bộ kết quả đang lưu và làm lại">
+          Làm lại tất cả
+        </button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div id="progress-fill-correct" class="progress-fill-correct"></div>
+      <div id="progress-fill-wrong" class="progress-fill-wrong"></div>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="Điều hướng phần thi">
+    <div class="toolbar-inner">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="part1" role="tab" aria-selected="true">
+          Phần I: Trắc nghiệm <span class="tab-count" id="count-part1">89</span>
+        </button>
+        <button type="button" class="tab" data-tab="part2" role="tab" aria-selected="false">
+          Phần II: Đúng / Sai <span class="tab-count" id="count-part2">17</span>
+        </button>
+        <button type="button" class="tab" data-tab="wrong" role="tab" aria-selected="false">
+          Câu làm sai <span class="tab-count tab-count-wrong" id="count-wrong">0</span>
+        </button>
+        <button type="button" class="tab" data-tab="part3" role="tab" aria-selected="false">
+          Phần III: Tự luận
+        </button>
+      </div>
+
+      <div class="controls" id="quiz-controls">
+        <div class="segmented" role="group" aria-label="Chế độ hiển thị">
+          <button type="button" id="btn-mode-single" class="seg-btn active">Từng câu</button>
+          <button type="button" id="btn-mode-all" class="seg-btn">Xem tất cả</button>
+        </div>
+        <button type="button" id="btn-shuffle" class="btn btn-secondary" title="Xáo trộn thứ tự câu hỏi">
+          Trộn câu hỏi
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="workspace">
+    <aside class="nav-panel" id="nav-panel" aria-label="Bảng chọn nhanh câu hỏi">
+      <div class="nav-panel-head">
+        <h2 id="nav-panel-title">Danh sách câu (1–89)</h2>
+        <span class="nav-panel-sub" id="nav-panel-sub">0/89 đã làm</span>
+      </div>
+      <div class="nav-grid" id="nav-grid"></div>
+      <div class="nav-legend">
+        <span><i class="dot dot-green"></i>Đúng</span>
+        <span><i class="dot dot-red"></i>Sai</span>
+        <span><i class="dot dot-amber"></i>Đang làm</span>
+        <span><i class="dot dot-idle"></i>Chưa làm</span>
+      </div>
+      <div class="shortcut-hint" id="shortcut-hint">
+        Phím tắt: <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> hoặc <kbd>1</kbd>–<kbd>4</kbd> chọn đáp án • <kbd>←</kbd><kbd>→</kbd> chuyển câu
+      </div>
+    </aside>
+
+    <section class="stage" id="stage" aria-live="polite"></section>
+  </main>
+
+  <script>
+window.QUIZ_DATA = {
+  "part1": [
+    {
+      "id": 1,
+      "question": "Một trong những nội dung của tỉnh hình thế giới khi cuộc kháng chiến chống Pháp (1945 - 1954) của nhân dân Việt Nam nổ ra là",
+      "options": {
+        "A": "hệ thống xã hội chủ nghĩa đang hình thành.",
+        "B": "cách mạng Cuba đã giành được thắng lợi.",
+        "C": "xu thế hòa hoãn Đông - Tây đã xuất hiện.",
+        "D": "chiến lược toàn cầu của Mỹ đang thất bại."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 2,
+      "question": "Một trong những nội dung của tỉnh hình Việt Nam khi cuộc kháng chiến chống Pháp (1945-1954) nổ ra là",
+      "options": {
+        "A": "nhân dân đã giành quyền làm chủ đất nước.",
+        "B": "nạn đói chưa được đẩy lùi gây khó khăn lớn.",
+        "C": "phải đối phó với cả Tường, Anh, Mỹ, Pháp.",
+        "D": "Mỹ thiết lập quan hệ ngoại giao với Việt Nam."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 3,
+      "question": "Một trong những khó khăn thử thách mà cách mạng Việt Nam phải đương đầu sau thắng lợi của Cách mạng tháng Tám (1945) là",
+      "options": {
+        "A": "các nước để quốc bao vây, cấm vận kinh tế.",
+        "B": "những hậu quả nặng nề của chiến tranh để lại",
+        "C": "quân đội các nước Đồng mình lũ lượt kéo vào.",
+        "D": "quân Tường hỗ trợ cho Pháp đánh Nam Bộ."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 4,
+      "question": "Để mở đầu cho cuộc chiến tranh xâm lược Việt Nam lần thứ hai, Pháp đã tấn công",
+      "options": {
+        "A": "trụ sở Ủy ban hành chính Nam Bộ.",
+        "B": "cơ quan Trung ương cục miền Nam",
+        "C": "căn cứ Củ Chi và địa đạo Vịnh Mốc.",
+        "D": "cửa biển Thuận An và kinh đô Huế"
+      },
+      "answer": "A"
+    },
+    {
+      "id": 5,
+      "question": "Năm 1954, thực dân Pháp có hoạt động nào sau đây?",
+      "options": {
+        "A": "Xây dựng tập đoàn cứ điểm Điện Biên Phủ.",
+        "B": "Rút toàn bộ quân đội ra khỏi miền Bắc Việt Nam.",
+        "C": "Kí với triều đình nhà Nguyễn Hiệp ước Giáp Tuất.",
+        "D": "Rút toàn bộ quân đội ra khỏi ba nước Đông Dương."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 6,
+      "question": "Nội dung nào sau đây là cơ sở để cuộc kháng chiến chống Pháp (1945-1954) của nhân dân Việt Nam nhận được sự ủng hộ từ lực lượng tiến bộ trên thế giới?",
+      "options": {
+        "A": "Nhằm buộc Mĩ phải tử bỏ chiến lược toàn cầu.",
+        "B": "Thực hiện nhiệm vụ chống chế độ độc tài quân sự.",
+        "C": "Có tính chất giải phóng dân tộc và chính nghĩa.",
+        "D": "Góp phần đánh bại chủ nghĩa phát xít ở châu Âu."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 7,
+      "question": "Theo Hiệp định Sơ bộ (6-3-1946), quân đội nước nào sau đây được ra miền Bắc Việt Nam thay quân Trung Hoa Dân quốc làm nhiệm vụ giải giáp quân Nhật?",
+      "options": {
+        "A": "Italia.",
+        "B": "Hà Lan.",
+        "C": "Thụy Điển.",
+        "D": "Pháp."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 8,
+      "question": "Các cuộc đấu tranh bảo vệ Tổ quốc từ năm 1945 để lại bài học kinh nghiệm nào sau đây?",
+      "options": {
+        "A": "Tăng cường khối đại đoàn kết toàn dân tộc.",
+        "B": "Liên minh chặt chẽ với Liên Xô, Trung Quốc.",
+        "C": "Gia nhập vào các khối liên minh quân sự.",
+        "D": "Thiết lập quan hệ chiến lược với các nước."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 9,
+      "question": "Trong các cuộc kháng chiến bảo vệ Tổ quốc từ năm 1945 đến nay, kết hợp sức mạnh dân tộc với sức mạnh thời đại là nhân tố",
+      "options": {
+        "A": "quyết định.",
+        "B": "tác động.",
+        "C": "quan trọng.",
+        "D": "góp phần."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 10,
+      "question": "Đảng Cộng sản Việt Nam tiến hành công cuộc đổi mới đất nước từ tháng 12 – 1986 trong hoàn cảnh như thế nào?",
+      "options": {
+        "A": "Hệ thống xã hội chủ nghĩa thế giới đã sụp đổ.",
+        "B": "Tình hình thế giới có rất nhiều điểm thuận lợi.",
+        "C": "Đất nước đang trên đà phát triển rất mạnh mẽ.",
+        "D": "Việt Nam lâm vào khủng hoảng về kinh tế - xã hội."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 11,
+      "question": "Trọng tâm của công cuộc đổi mới ở Việt Nam được xác định tại Đại hội Đảng lần thứ VI (12- 1986) thuộc lĩnh vực nào?",
+      "options": {
+        "A": "Chính trị.",
+        "B": "Kinh tế.",
+        "C": "Văn hóa.",
+        "D": "Xã hội."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 12,
+      "question": "Thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945 – 1954) của nhân dân Việt Nam có tác động như thế nào đến chủ nghĩa thực dân trên thế giới?",
+      "options": {
+        "A": "Mở đầu thời kì sụp đổ của chủ nghĩa thực dân kiểu mới.",
+        "B": "Đã chấm dứt hoàn toàn thống trị của chủ nghĩa thực dân kiểu cũ trên phạm vi thế giới.",
+        "C": "Đánh dấu bước chuyển từ thực dân kiểu cũ sang kiểu mới.",
+        "D": "Góp phần cổ vũ mạnh mẽ phong trào đấu tranh giải phóng dân tộc trên thế giới."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 13,
+      "question": "Một trong những thắng lợi của quân dân miền Nam Việt Nam trong cuộc chiến đấu chống chiến lược “Chiến tranh cục bộ” của Mỹ (1965 – 1968) là",
+      "options": {
+        "A": "Ấp Bắc.",
+        "B": "Vạn Tường.",
+        "C": "Điện Biên Phủ.",
+        "D": "Biên Giới."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 14,
+      "question": "Trong chiến lược “Chiến tranh đặc biệt” (1961 – 1965), đế quốc Mĩ thực hiện âm mưu cơ bản nào sau đây ở miền Nam Việt Nam?",
+      "options": {
+        "A": "Lôi kéo tất cả các nước châu Phi tham chiến.",
+        "B": "Vận động các nước Đông Âu tham chiếm.",
+        "C": "Lôi kéo tất cả các nước châu Á tham chiến.",
+        "D": "Dùng người Việt đánh người Việt."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 15,
+      "question": "Sự kiện nào đây có ý nghĩa là bước ngoặt mới đối với cuộc kháng chiến chống Mỹ, cứu nước 1954-1975 của Nhân dân Việt Nam?",
+      "options": {
+        "A": "Hội nghị cấp cao ba nước Đông Dương.",
+        "B": "Cuộc tiến công chiến lược năm 1972.",
+        "C": "Hiệp định Pa-ri được ký kết năm 1973.",
+        "D": "Chiến thắng Lam Sơn 719 năm 1971."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 16,
+      "question": "Sau khi lên nắm quyền (4/1975), tập đoàn Khơ-me đỏ đã có hành động nào sau đây?",
+      "options": {
+        "A": "Tiến hành công cuộc xây dựng chủ nghĩa xã hội trong cả nước.",
+        "B": "Tiến hành các hoạt động khiêu khích, lấn chiếm lãnh thổ Việt Nam.",
+        "C": "Ủng hộ, giúp đỡ công cuộc xây dựng đất nước Việt Nam.",
+        "D": "Liên kết với các nước Đông Nam Á để chống lại Trung Quốc."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 17,
+      "question": "Các cuộc đấu tranh bảo vệ Tổ quốc từ năm 1945 để lại bài học kinh nghiệm nào sau đây?",
+      "options": {
+        "A": "Tăng cường khối đại đoàn kết toàn dân tộc.",
+        "B": "Liên minh chặt chẽ với Liên Xô, Trung Quốc.",
+        "C": "Gia nhập vào các khối liên minh quân sự.",
+        "D": "Thiết lập quan hệ chiến lược với các nước."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 18,
+      "question": "Trong các cuộc kháng chiến bảo vệ Tổ quốc từ năm 1945 đến nay, kết hợp sức mạnh dân tộc với sức mạnh thời đại là nhân tố",
+      "options": {
+        "A": "quyết định.",
+        "B": "tác động.",
+        "C": "quan trọng.",
+        "D": "góp phần."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 19,
+      "question": "Đảng Cộng sản Việt Nam tiến hành công cuộc đổi mới đất nước từ tháng 12 – 1986 trong hoàn cảnh như thế nào?",
+      "options": {
+        "A": "Hệ thống xã hội chủ nghĩa thế giới đã sụp đổ.",
+        "B": "Tình hình thế giới có rất nhiều điểm thuận lợi.",
+        "C": "Đất nước đang trên đà phát triển rất mạnh mẽ.",
+        "D": "Việt Nam lâm vào khủng hoảng về kinh tế - xã hội."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 20,
+      "question": "Đại hội toàn quốc lần thứ VI (12/1986) quan điểm đổi mới của Đảng Cộng sản Việt Nam là",
+      "options": {
+        "A": "thực hiện nhanh chóng.",
+        "B": "đổi mới chính trị là trọng tâm.",
+        "C": "thần tốc và táo bạo.",
+        "D": "toàn diện và đồng bộ."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 21,
+      "question": "Một trong những chiến thắng của quân dân miền Nam Việt Nam trong cuộc chiến đấu chống chiến lược Chiến tranh đặc biệt (1961 - 1965) của Mỹ là",
+      "options": {
+        "A": "Đồng Xoài.",
+        "B": "Tây Nguyên.",
+        "C": "Hà Nội.",
+        "D": "Ninh Bình."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 22,
+      "question": "Trong chiến lược Chiến tranh cục bộ (1965-1968) ở miền Nam Việt Nam, quân Mỹ thất bại khi tiến hành cuộc hành quân \"tim diệt\" vào địa bàn nào sau đây?",
+      "options": {
+        "A": "Ấp Bắc.",
+        "B": "Vạn Tường",
+        "C": "Núi Thành.",
+        "D": "Phước Long."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 23,
+      "question": "Năm 1972, địa phương nào không chịu tổn thất lớn bởi cuộc chiến tranh phá hoại của đế quốc Mỹ?",
+      "options": {
+        "A": "Hà Nội.",
+        "B": "Hải Phòng.",
+        "C": "Quảng Trị.",
+        "D": "Điện Biên."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 24,
+      "question": "Trong cuộc chiến tranh phá hoại miền Bắc lần thứ 2 (1969 - 1973), âm mưu mới của Mỹ được thể hiện trên lĩnh vực nào?",
+      "options": {
+        "A": "Kinh tế.",
+        "B": "Chính trị.",
+        "C": "Ngoại giao.",
+        "D": "Quân sự."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 25,
+      "question": "Từ năm 1954 đến năm 1958, để đối phó với âm mưu của Mỹ và Diệm, nhân dân miền Nam đã",
+      "options": {
+        "A": "sử dụng bạo lực cách mạng.",
+        "B": "tiến hành khởi nghĩa từng phần.",
+        "C": "đấu tranh chính trị - hòa bình.",
+        "D": "kết hợp khởi nghĩa với chiến tranh."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 26,
+      "question": "Cao trào cách mạng diễn ra mạnh mẽ trên toàn miền Nam trong chiến lược Chiến- tranh đặc biệt (1961 - 1963) là",
+      "options": {
+        "A": "“Thi đua Ấp Bắc, giết giặc lập công”.",
+        "B": "“Tim Mỹ mà đánh, lùng ngụy mà diệt\".",
+        "C": "“Đánh cho Mỹ cút, đánh cho ngụy nhào”.",
+        "D": "“Quyết tâm đánh thắng giặc Mỹ xâm lược\"."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 27,
+      "question": "“Ấp chiến lược” được coi là “xương sống\" của chiến lược chiến tranh nào của Mỹ thực hiện ở miền Nam Việt Nam?",
+      "options": {
+        "A": "Chiến tranh cục bộ.",
+        "B": "Chiến tranh đặc biệt.",
+        "C": "Việt Nam hóa chiến tranh.",
+        "D": "Đông Dương hóa chiến tranh."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 28,
+      "question": "Phương hướng cơ bản của cách mạng miền Nam Việt Nam được xác định trong Nghị quyết Hội nghị Ban Chấp hành Trung ương Đảng tháng 1/1959 là",
+      "options": {
+        "A": "đấu tranh đòi Mỹ phải rút quân đội về nước.",
+        "B": "ngăn chặn thủ đoạn “tìm diệt” của Mỹ - Diệm.",
+        "C": "khởi nghĩa giành chính quyền về tay nhân dân.",
+        "D": "tiến hành tổng khởi nghĩa ở các đô thị miền Nam."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 29,
+      "question": "Trong chiến tranh xâm lược Việt Nam (1954 - 1975), Mỹ đã không",
+      "options": {
+        "A": "làm chậm quá trình thống nhất đất nước của Việt Nam.",
+        "B": "gây dựng được cơ sở lực lượng thân Mỹ và ủng hộ Mỹ.",
+        "C": "trải qua các chiến lược chiến tranh của nhiều đời Tổng thống.",
+        "D": "ngăn chặn được sự chi viện được từ nước ngoài vào miền Bắc."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 30,
+      "question": "Việc kỷ với Hoa Kỳ Hiệp định Pari năm 1973, Việt Nam",
+      "options": {
+        "A": "chưa hoàn thành cách mạng dân tộc dân chủ nhân dân.",
+        "B": "chi phải đối phó với một kẻ thủ là chính quyền Sài Gòn.",
+        "C": "đã bảo vệ được thành quả của cách mạng tháng Tám.",
+        "D": "hoàn thành kế hoạch thống nhất đất nước về lãnh thổ."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 31,
+      "question": "Thắng lợi của phong trào Đồng khởi (1959 - 1960) của quân dân miền Nam Việt Nam đã chấm dứt thời kỳ",
+      "options": {
+        "A": "sử dụng bạo lực cách mạng.",
+        "B": "giữ gìn lực lượng cách mạng.",
+        "C": "chủ động tiến công chiến lược.",
+        "D": "xây dựng lực lượng cách mạng"
+      },
+      "answer": "B"
+    },
+    {
+      "id": 32,
+      "question": "Cách mạng miền Nam sau phong trào Đồng khởi (1959 - 1960) không có sự thay đổi so với giai đoạn trước đó về",
+      "options": {
+        "A": "mục tiêu đấu tranh.",
+        "B": "hình thức đấu tranh.",
+        "C": "kẻ thủ của cách mạng.",
+        "D": "thế và lực của cách mạng."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 33,
+      "question": "Quá trình Mỹ bắt đầu đưa quân đội viễn chinh vào Việt Nam để đảm nhiệm vai trò tác chiến chính trên chiến trường được gọi là",
+      "options": {
+        "A": "“Mỹ hóa” chiến tranh xâm lược Việt Nam.",
+        "B": "“Phi Mỹ hóa” chiến tranh xâm lược Việt Nam.",
+        "C": "“Việt Nam hóa\" chiến tranh xâm lược Việt Nam.",
+        "D": "“Mỹ hóa” trở lại chiến tranh xâm lược Việt Nam."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 34,
+      "question": "Trong cuộc kháng chiến chống Mỹ, từ năm 1961, cách mạng miền Nam Việt Nam chuyển sang thời kỳ tiến hành",
+      "options": {
+        "A": "đấu tranh chính trị.",
+        "B": "khởi nghĩa vũ trang",
+        "C": "đấu tranh ngoại giao.",
+        "D": "chiến tranh giải phóng."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 35,
+      "question": "Thắng lợi đầu tiên chứng tỏ sự đúng đắn của Đảng trong việc chuyển cách mạng miền Nam từ đấu tranh chính trị, hòa bình sang sử dụng bạo lực trong giai đoạn 1954 -1960 là",
+      "options": {
+        "A": "chiến thắng Ấp Bắc.",
+        "B": "chiến thắng Binh Giả.",
+        "C": "phong trào Đồng khởi.",
+        "D": "chiến thắng Vạn Tường."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 36,
+      "question": "Một trong những thắng lợi của quân dân miền Nam Việt Nam trong cuộc chiến đấu chống chiến lược “Chiến tranh đặc biệt” của Mỹ (1961 – 1965) là",
+      "options": {
+        "A": "Ấp Bắc.",
+        "B": "Vạn Tường.",
+        "C": "Điện Biên Phủ.",
+        "D": "Biên Giới."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 37,
+      "question": "Trong chiến lược “Việt Nam hoá chiến tranh” (1969 – 1973), Mĩ tiếp tục thực hiện âm mưu nào sau đây ở miền Nam Việt Nam?",
+      "options": {
+        "A": "Lôi kéo tất cả các nước châu Phi tham chiến.",
+        "B": "Vận động các nước Đông Âu tham chiếm.",
+        "C": "Lôi kéo tất cả các nước châu Á tham chiến.",
+        "D": "Dùng người Việt đánh người Việt."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 38,
+      "question": "Cuộc kháng chiến chống Mỹ, cứu nước (1954 – 1975) của nhân dân Việt Nam thắng lợi đã",
+      "options": {
+        "A": "làm sụp đổ hệ thống thuộc địa của chủ nghĩa thực dân cũ.",
+        "B": "hoàn thành cách mạng dân tộc dân chủ của ba nước Đông Dương.",
+        "C": "làm sụp đổ hoàn toàn chủ nghĩa thực dân kiểu mới trên thế giới.",
+        "D": "cổ vũ phong trào đấu tranh giải phóng dân tộc trên thế giới."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 39,
+      "question": "Năm 1975, quân dân miền Nam Việt Nam có hoạt động quân sự nào sau đây?",
+      "options": {
+        "A": "Mở chiến dịch ở Tây Nguyên.",
+        "B": "Cải cách văn hóa và giáo dục.",
+        "C": "Gia nhập vào tổ chức ASEAN.",
+        "D": "Xây dựng nền kinh tế tự chủ."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 40,
+      "question": "Trong những năm 1965-1968, chiến thắng nào sau đây của quân dân miền Nam Việt Nam được coi là “Ấp Bắc” đối với quân Mĩ?",
+      "options": {
+        "A": "Vạn Tưởng.",
+        "B": "Thất Khê.",
+        "C": "Cao Bằng.",
+        "D": "Đông Khê."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 41,
+      "question": "Trong những năm 1954-1975, nhân dân Lào tập trung thực hiện nhiệm vụ nào sau đây?",
+      "options": {
+        "A": "Tham gia Cộng đồng than-thép châu Âu.",
+        "B": "Kháng chiến chống đế quốc Mĩ.",
+        "C": "Kháng chiến chống quân phiệt Nhật Bản.",
+        "D": "Tham gia Định ước Henxinki."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 42,
+      "question": "Nội dung nào sau đây không phải là ý nghĩa của Hiệp định Pari năm 1973 về Việt Nam?",
+      "options": {
+        "A": "Là văn bản pháp lí quốc tế đầu tiên ghi nhận quyền dân tộc cơ bản của nhân dân Đông Dương.",
+        "B": "Đó là kết quả cuộc đấu tranh kiên cường, bất khuất của quân dân hai miền Nam-Bắc.",
+        "C": "Là thắng lợi quan trọng, tạo ra thế và lực thuận lợi để tiến lên giải phóng hoàn toàn miền Nam.",
+        "D": "Đó là thắng lợi của sự kết hợp đấu tranh trên ba mặt trận quân sự, chính trị, ngoại giao."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 43,
+      "question": "Nhận xét nào sau đây phản ánh không đúng ý nghĩa cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân 1968 của quân dân miền Nam Việt Nam?",
+      "options": {
+        "A": "Mở ra bước ngoặt quan trọng của cuộc kháng chiến chống Mĩ, cứu nước.",
+        "B": "Buộc đế quốc Mĩ phải chấp nhận một giải pháp về ngoại giao với Việt Nam.",
+        "C": "Đưa đấu tranh ngoại giao trở thành mặt trận quyết định của cuộc kháng chiến.",
+        "D": "Góp phần bảo vệ công cuộc xây dựng chủ nghĩa xã hội ở miền Bắc"
+      },
+      "answer": "C"
+    },
+    {
+      "id": 44,
+      "question": "Nhận định nào sau đây là đúng về chiến thắng “Điện Biên Phủ trên không” (1972) của quân dân Việt Nam?",
+      "options": {
+        "A": "Là nỗ lực cao nhất, cuối cùng của đế quốc Mĩ và quân đội Sài Gòn trong chiến tranh ở Việt Nam.",
+        "B": "Là thắng lợi quân sự quyết định góp phần bảo vệ các quyền dân tộc cơ bản của Việt Nam.",
+        "C": "Là thắng lợi quân sự quyết định tạo thời cơ chiến lược tiến lên giải phóng hoàn toàn miền Nam.",
+        "D": "Tạo thế và lực để Việt Nam bắt đầu đẩy mạnh cuộc đấu tranh ngoại giao ở Hội nghị Pari."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 45,
+      "question": "Một trong những chiến thắng của quân dân miền Nam Việt Nam chống chiến lược Chiến tranh đặc biệt của đế quốc Mĩ (1961-1965) là",
+      "options": {
+        "A": "Thượng Lào.",
+        "B": "Trung Lào.",
+        "C": "Thà Khẹt.",
+        "D": "An Lão."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 46,
+      "question": "Phong trào Đồng khởi (1959-1960) ở Việt Nam dẫn đến sự ra đời của",
+      "options": {
+        "A": "Nhà xuất bản tiến bộ Nam đồng thư xã.",
+        "B": "Hội Liên hiệp các dân tộc bị áp bức ở Á Đông.",
+        "C": "tổ chức Việt Nam Quang phục hội.",
+        "D": "Mặt trận Dân tộc giải phóng miền Nam Việt Nam."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 47,
+      "question": "Nhiệm vụ nào sau đây được nhân dân Việt Nam thực hiện trong những năm 1975-1979?",
+      "options": {
+        "A": "Lập chính quyền Xô viết Nghệ-Tĩnh.",
+        "B": "Đấu tranh bảo vệ biên giới Tổ quốc.",
+        "C": "Chống phát xít Đức xâm lược.",
+        "D": "Xây dựng khu giải phóng Việt Bắc."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 48,
+      "question": "Địa bản nào là mục tiêu tấn công quy mô lớn của lực lượng Pôn Pốt năm 1978?",
+      "options": {
+        "A": "Gia Lai.",
+        "B": "Kon Tum.",
+        "C": "Tây Ninh.",
+        "D": "Bình Phước."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 49,
+      "question": "Năm 1975, tập đoàn Khơme đỏ do Pôn Pốt - lêng Xari cầm đầu đã thành lập được chinh quyển ở Campuchia, dưới sự giúp đỡ chủ yếu của quốc gia nào?",
+      "options": {
+        "A": "Việt Nam.",
+        "B": "Thái Lan.",
+        "C": "Philipin.",
+        "D": "Trung Quốc."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 50,
+      "question": "Địa phương nào không phải là mục tiêu khiêu khích và tấn công của lực lượng Pôn Pốt từ năm 1975 đến năm 1978?",
+      "options": {
+        "A": "Phú Quốc.",
+        "B": "Thổ Chu.",
+        "C": "Hà Tiên.",
+        "D": "Cà Mau."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 51,
+      "question": "Năm 1982, Chính phủ Việt Nam thành lập huyện đảo nào?",
+      "options": {
+        "A": "Cát Hải.",
+        "B": "Kiên Hải.",
+        "C": "Trường Sa.",
+        "D": "Bach Long Vĩ."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 52,
+      "question": "Đảo nào của Việt Nam là mục tiêu tấn công của Trung Quốc vào tháng 3 năm 1998?",
+      "options": {
+        "A": "Thị Tứ.",
+        "B": "Gac Ma.",
+        "C": "Nam Yết.",
+        "D": "Song Tử Tây."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 53,
+      "question": "Từ tháng 5/1975, thế lực nào đã gây ra nhiều vụ khiêu khích, xâm phạm lãnh thổ của Việt Nam?",
+      "options": {
+        "A": "Quân đội Sài Gòn.",
+        "B": "Quân đội Thái Lan.",
+        "C": "Quân đội Trung Quốc.",
+        "D": "Quân Pôn Pốt ở Campuchia."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 54,
+      "question": "Xung đột căng thẳng kéo dài giữa Việt Nam và Trung Quốc sau năm 1979 diễn ra quyết liệt ở đâu?",
+      "options": {
+        "A": "Phong Thổ Lai Châu).",
+        "B": "Vị Xuyên (Hà Giang).",
+        "C": "Móng Cái (Quảng Ninh).",
+        "D": "Đình Lập (Lạng Sơn)."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 55,
+      "question": "Năm 1982, Chính phủ Việt Nam thành lập huyện đảo nào?",
+      "options": {
+        "A": "Hoàng Sa.",
+        "B": "Phủ Quỷ.",
+        "C": "Phú Quốc.",
+        "D": "Côn Đảo."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 56,
+      "question": "Hành động nào của Trung Quốc đối với Việt Nam trong nửa sau những năm 70 của thế kỷ XX là biểu hiện cho quan hệ căng thẳng giữa hai nước?",
+      "options": {
+        "A": "Cấm vận về kinh tế, cô lập về chính trị.",
+        "B": "Cắt giảm viện trợ, rút chuyên gia về nước.",
+        "C": "Ngăn cản Việt Nam gia nhập Liên hợp quốc.",
+        "D": "Công nhận và ủng hộ Chính quyền Sài Gòn."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 57,
+      "question": "Năm 1979, Trung Quốc tấn công biên giới phía Bắc của Việt Nam với kế hoạch nào?",
+      "options": {
+        "A": "Chinh phục từng gói nhỏ.",
+        "B": "Đánh nhanh thắng nhanh.",
+        "C": "Lấy chiến tranh nuôi chiến tranh.",
+        "D": "Dùng người Việt đánh người Việt."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 58,
+      "question": "Thắng lợi của quân dân Việt Nam cuộc đấu tranh bảo vệ biên giới Tây Nam có ý nghĩa như thế nào?",
+      "options": {
+        "A": "Góp phần làm hoà dịu quan hệ với tổ chức ASEAN.",
+        "B": "Góp phần bảo vệ thành quả của chiến tranh cách mạng.",
+        "C": "Tạo cơ sở quan trọng để gia nhập tổ chức Liên hợp quốc.",
+        "D": "Góp phần xoá bỏ những tàn dư của chính quyền Sài Gòn cũ."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 59,
+      "question": "Cuộc đấu tranh bảo vệ Tổ quốc Việt Nam từ sau tháng 4/1975 đến nay có ý nghĩa như thế nào?",
+      "options": {
+        "A": "Tạo điều kiện thuận lợi cho sự nghiệp xây dựng CNXH trên phạm vi cả nước.",
+        "B": "Khẳng định biện pháp bạo lực là quan trọng nhất để giải quyết mọi xung đột.",
+        "C": "Để lại nhiều bài học kinh nghiệm quý báu cho nhân dân các nước láng giềng.",
+        "D": "Làm thất bại tham vọng bành trướng xuống khu vực Đông Nam Á của Trung Quốc."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 60,
+      "question": "Sau khi lên nắm quyền (4/1975), tập đoàn Khơ-me đỏ đã có hành động nào sau đây?",
+      "options": {
+        "A": "Tiến hành công cuộc xây dựng chủ nghĩa xã hội trong cả nước.",
+        "B": "Tiến hành các hoạt động khiêu khích, lấn chiếm lãnh thổ Việt Nam.",
+        "C": "Ủng hộ, giúp đỡ công cuộc xây dựng đất nước Việt Nam.",
+        "D": "Liên kết với các nước Đông Nam Á để chống lại Trung Quốc."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 61,
+      "question": "Nội dung cơ bản của đường lối đổi mới do Đảng Cộng sản Việt Nam đề ra trong giai đoạn 1986 - 1995 xác định trọng tâm là đổi mới về",
+      "options": {
+        "A": "kinh tế.",
+        "B": "tư tưởng.",
+        "C": "chính trị.",
+        "D": "văn hóa."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 62,
+      "question": "Đại hội toàn quốc lần thứ VI của Đảng Cộng sản Việt Nam (12/1986), đã xác định nhiệm vụ trước mắt của kế hoạch 5 năm 1986 - 1990 là",
+      "options": {
+        "A": "đổi mới toàn diện, đồng bộ nền kinh tế.",
+        "B": "thực hiện Ba chương trình kinh tế lớn.",
+        "C": "cơ sở và vật chất của chủ nghĩa xã hội.",
+        "D": "đẩy mạnh công nghiệp hóa đất nước."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 63,
+      "question": "Đại hội toàn quốc lần thứ VI (12/1986) đề ra đường lối đổi mới với nội dung phải",
+      "options": {
+        "A": "thực hiện nhanh chóng.",
+        "B": "bảo đảm chắc thắng lợi.",
+        "C": "thần tốc và táo bạo.",
+        "D": "toàn diện và đồng bộ."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 64,
+      "question": "Khi Pháp xâm lược Nam Bộ, Đảng nào sau đây? và Chính phủ Việt Nam đã có hành động",
+      "options": {
+        "A": "Đã tiến hành đàm phán khẩn cấp với Pháp.",
+        "B": "Tố cáo hành vi của Pháp đến Liên hợp quốc.",
+        "C": "Đưa toàn bộ quân đội vào Nam chiến đấu.",
+        "D": "Huy động cả nước đề chỉ viện cho Nam Bộ."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 65,
+      "question": "Một trong những nội dung của đường lối kháng chiến chống Pháp (1945 - 1954)",
+      "options": {
+        "A": "đoàn kết kháng chiến.",
+        "B": "vườn không nhà trống.",
+        "C": "toàn dân kháng chiến.",
+        "D": "đánh nhanh thắng nhanh."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 66,
+      "question": "Đâu là một trong những thắng lợi mà nhân dân Việt Nam đã giành được trong cuộc kháng chiến chống Pháp (1945-1954)",
+      "options": {
+        "A": "Chiến thắng An Lão.",
+        "B": "Chiến thắng Việt Bắc.",
+        "C": "Chiến thắng Cửa Việt.",
+        "D": "Chiến thắng Vạn Tường."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 67,
+      "question": "Hoàn cảnh ra đời của kế hoạch quân sự Nava (1953) là",
+      "options": {
+        "A": "Việt Nam đang gặp nhiều khó khăn.",
+        "B": "cuộc chiến tranh Triều Tiên bùng nổ.",
+        "C": "quân Pháp thiệt hại hết sức nặng nề.",
+        "D": "Mỹ ép Pháp kết thúc nhanh chiến tranh."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 68,
+      "question": "Trong giai đoạn một của kế hoạch Nava, Pháp tiến hành phòng ngự ở",
+      "options": {
+        "A": "Bắc Bộ.",
+        "B": "Nam Bộ.",
+        "C": "Đà Nẵng.",
+        "D": "Trung Bộ."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 69,
+      "question": "Một trong những nội dung của phương hướng tiến công chiến lược trong Đông Xuân 1953-1954 buộc Pháp phải",
+      "options": {
+        "A": "tập trung lực lượng.",
+        "B": "phân tán lực lượng.",
+        "C": "chiếm đất giành dân.",
+        "D": "đánh nhanh rút gọn."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 70,
+      "question": "Tháng 11-1953, khi phát hiện bộ đội Việt Nam tiến lên Tây Bắc, Nava đã điều quân chiếm giữ",
+      "options": {
+        "A": "Bắc Tây Nguyên.",
+        "B": "Đông Nam Bộ.",
+        "C": "Điện Biên Phủ.",
+        "D": "Tây Trường Sơn."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 71,
+      "question": "Một trong những mục tiêu của Việt Nam khi mở chiến dịch Điện Biên Phủ (1954) là",
+      "options": {
+        "A": "tiêu diệt sinh lực địch.",
+        "B": "kết thúc chiến tranh.",
+        "C": "mở rộng căn cứ địa.",
+        "D": "liên lạc với bên ngoài."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 72,
+      "question": "Sau Đại hội đại biểu lần thứ II (2-1951), Đảng Cộng sản Đông Dương có tên gọi là",
+      "options": {
+        "A": "Đảng Lao động Việt Nam.",
+        "B": "Việt Nam quốc dân đảng",
+        "C": "An Nam Cộng sản đảng.",
+        "D": "Đông Dương Cộng sản đảng."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 73,
+      "question": "Một trong những nguyên nhân chủ quan dẫn đến thắng lợi của cuộc kháng chiến chống Pháp (1945-1954) là",
+      "options": {
+        "A": "sự lãnh đạo đúng đắn của Đảng.",
+        "B": "viện trợ to lớn của Trung Quốc",
+        "C": "ba nước Đông Dương đoàn kết.",
+        "D": "phong trào phản đối chiến tranh."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 74,
+      "question": "Một trong những nguyên nhân bùng nổ của cuộc kháng chiến toàn quốc chống thực dân Pháp (12-1946) là do",
+      "options": {
+        "A": "Pháp bội ước, buộc Việt Nam đầu hàng",
+        "B": "nhân dân Việt Nam quyết tâm chiến đấu.",
+        "C": "Việt Nam có được giúp đỡ của Liên Xô.",
+        "D": "Pháp không chấp nhận ký hiệp định mới."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 75,
+      "question": "Một trong những cơ sở để Đảng Cộng sản Đông Dương đề ra đường lối kháng chiến toàn dân là do",
+      "options": {
+        "A": "Pháp đã suy yếu, tổn thất.",
+        "B": "truyền thống của dân tộc.",
+        "C": "Mỹ đã hỗ trợ cho Pháp.",
+        "D": "tình hình thế giới yêu cầu."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 76,
+      "question": "Thắng lợi nào của quân và dân Việt Nam đã đánh bại chiến thuật đánh nhanh thắng nhanh của Pháp, buộc chúng phải chuyển sang đánh lâu đài?",
+      "options": {
+        "A": "Tầm Vu (1948).",
+        "B": "Biên Giới (1950).",
+        "C": "Việt Bắc (1947).",
+        "D": "Hòa Bình (1951)"
+      },
+      "answer": "C"
+    },
+    {
+      "id": 77,
+      "question": "Quân dân Việt Nam đã giành quyền chủ động trên chiến trường chính Bắc Bộ sau thắng lợi của chiến dịch nào sau đây?",
+      "options": {
+        "A": "Tầm Vu (1948).",
+        "B": "Biên Giới (1950).",
+        "C": "Việt Bắc (1947).",
+        "D": "Hòa Bình (1951)"
+      },
+      "answer": "B"
+    },
+    {
+      "id": 78,
+      "question": "Pháp đề ra kế hoạch Nava (1953) với mục đích chính là",
+      "options": {
+        "A": "kết thúc chiến tranh trong danh dự.",
+        "B": "đưa được tủ bình Pháp trở về nước.",
+        "C": "tiêu diệt hoàn toàn bộ đội Việt Nam.",
+        "D": "thành lập Liên bang Đông Dương."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 79,
+      "question": "Một trong những mục đích của Pháp khi đưa quân tấn công lên Việt Bắc (1947) là",
+      "options": {
+        "A": "kết thúc chiến tranh trong danh dự",
+        "B": "đưa được tù bình Pháp trở về nước.",
+        "C": "tiêu diệt cơ quan đầu não kháng chiến.",
+        "D": "thành lập Liên bang Đông Dương"
+      },
+      "answer": "C"
+    },
+    {
+      "id": 80,
+      "question": "Tập đoàn cứ điểm Điện Biên Phủ có hạn chế nào sau đây?",
+      "options": {
+        "A": "Chỉ có thể tiếp tế bằng đường không.",
+        "B": "Quá đông quân trên một địa bàn nhỏ.",
+        "C": "Các cử điểm không bố trí vững chắc.",
+        "D": "Hỏa lực chi viện của Pháp rất yếu."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 81,
+      "question": "Vì sao các tướng lĩnh Pháp, Mỹ nói \"Điện Biên Phủ là bất khả xâm phạm?",
+      "options": {
+        "A": "Đây là một căn cứ quân sự lớn nhất ở châu Á.",
+        "B": "Có lực lượng đặc nhiệm Mỹ đóng chốt, chi viện.",
+        "C": "Quân đông, vũ khí hiện đại, cứ điểm kiên cố.",
+        "D": "Mỹ sẵn sàng dùng bom nguyên tử hỗ trợ Pháp."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 82,
+      "question": "Hai nhiệm vụ chiến lược của cách mạng Việt Nam giai đoạn 1945 - 1954 là",
+      "options": {
+        "A": "kháng chiến và kiến quốc.",
+        "B": "kháng chiến và lao động.",
+        "C": "chiến đấu và sản xuất.",
+        "D": "kháng chiến và cải cách."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 83,
+      "question": "Âm mưu chính của Pháp - Mỹ khi xây dựng tập đoàn cứ điểm Điện Biên Phủ là nhẩm",
+      "options": {
+        "A": "thu hút và tiêu diệt bộ đội chủ lực Việt Nam.",
+        "B": "bảo vệ vùng Tây Bắc, khóa chặt biên giới.",
+        "C": "giành lại thế chủ động trên chiến trường.",
+        "D": "ngăn chặn sự liên lạc giữa Việt Nam và Lào."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 84,
+      "question": "Một trong những điểm chung của kế hoạch Rơ ve (1949), kế hoạch Đờ Lát Đờ Tatxinhi (1950) và kế hoạch Nava (1953) là",
+      "options": {
+        "A": "khóa chặt biên giới Việt - Trung.",
+        "B": "kết thúc cuộc chiến tranh xâm lược.",
+        "C": "thành lập chính phủ tay sai bù nhìn.",
+        "D": "giành thế chủ động trên chiến trường."
+      },
+      "answer": "D"
+    },
+    {
+      "id": 85,
+      "question": "Một trong những điểm tương đồng về mục tiêu mở các chiến dịch trong kháng chiến chống Pháp (1945-1954) của quân và dân Việt Nam là",
+      "options": {
+        "A": "cũng cố căn cứ địa Việt Bắc.",
+        "B": "tiêu diệt bộ phận sinh lực địch.",
+        "C": "giải phóng Tây Bắc, Trung Lào.",
+        "D": "để đánh bại kế hoạch bình định."
+      },
+      "answer": "B"
+    },
+    {
+      "id": 86,
+      "question": "Một trong những điểm mới trong Đại hội đại biểu lần thứ II của Đảng Cộng sản Đông Dương (2-1951) là",
+      "options": {
+        "A": "đã nghe và thông qua Báo cáo chính trị.",
+        "B": "xác định nhiệm cách mạng từng miền.",
+        "C": "đã đưa Đáng ra hoạt động công khai.",
+        "D": "tổng kết kinh nghiệm đầu tranh của Đảng."
+      },
+      "answer": "C"
+    },
+    {
+      "id": 87,
+      "question": "Đâu là bài học kinh nghiệm trong cuộc kháng chiến chống Pháp (1945-1954) được tiếp tục vận dụng trong kháng chiến chống Mỹ cứu nước (1954 - 1975)",
+      "options": {
+        "A": "Kết hợp sức mạnh dân tộc với sức mạnh thời đại.",
+        "B": "Kiên trì nguyên tắc “Dĩ bất biến ứng vạn biến\",",
+        "C": "Thực hiện cùng lúc nhiều nhiệm vụ chiến lược.",
+        "D": "Tham gia khối liên minh quân sự của Liên Xô."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 88,
+      "question": "Bài học kinh nghiệm nào sau đây được rút ra từ cuộc kháng chiến chống Pháp (1945 - 1954) vẫn còn nguyên giá trị đến ngày nay?",
+      "options": {
+        "A": "Phát huy tinh thần yêu nước của nhân dân.",
+        "B": "Xây dựng nhiều tập đoàn quân chiến đấu.",
+        "C": "Thực hiện cùng lúc bổn nhiệm vụ chiến lược.",
+        "D": "Tham gia khỏi liên minh quân sự của Liên Xô."
+      },
+      "answer": "A"
+    },
+    {
+      "id": 89,
+      "question": "Thủ đoạn mới được Mỹ sử dụng trong chiến lược Việt Nam hóa chiến tranh (1969-1973) là",
+      "options": {
+        "A": "trực thăng vận và thiết xa vận.",
+        "B": "tiến hành thỏa hiệp với Liên Xô.",
+        "C": "xây dựng nhiều \"ấp chiến lược\".",
+        "D": "đã đưa quân Mỹ vào chiến đấu."
+      },
+      "answer": "B"
+    }
+  ],
+  "part2": [
+    {
+      "id": 1,
+      "intro": "Đọc đoạn tư liệu sau đây:",
+      "passage": [
+        "“Nhân dân Việt Nam đã bị chính sách vũ lực, chính sách xâm lăng của một vài người đại diện Pháp ở Đông Dương xô đẩy vào một cuộc chiến tranh tự vệ thảm khốc. Những người đại diện đã tìm mọi cách để chia rẽ dân tộc chúng tôi, cắt xén Tổ quốc chúng tôi, xâm phạm chủ quyền quốc gia của chúng tôi, ngăn cản không cho chúng tôi độc lập và phá hoại sự hợp tác thành thực của hai dân tộc Việt - Pháp”."
+      ],
+      "table": null,
+      "source": "( Chí Minh, Toàn tập, tập 5, Neb Chính trị Quốc gia, Hà Nội, 2000. tr. 11)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Các thế lực phản động thực dân Pháp xâm lược, mới là đối tượng đấu tranh của dân tộc Việt Nam và nhân dân Pháp.",
+          "answer": "Đ"
+        },
+        {
+          "key": "b",
+          "text": "Âm mưu \"chia để trị” của thực dân Pháp đã trực tiếp làm hại đến sự đoàn kết của nhân dân hai quốc gia.",
+          "answer": "Đ"
+        },
+        {
+          "key": "c",
+          "text": "Độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ là mục tiêu quan trọng cần hướng tới của nhân dân hai nước.",
+          "answer": "S"
+        },
+        {
+          "key": "d",
+          "text": "Đoạn tư liệu lý giải cuộc kháng chiến của nhân dân Việt Nam chống thực dân Pháp là cuộc chiến tranh chính nghĩa.",
+          "answer": "Đ"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "intro": "Đọc tư liệu sau đây:",
+      "passage": [
+        "“Kháng chiến và kiến quốc, một mặt phá hoại, một mặt kiến thiết. Phá để ngăn địch. Kiến thiết để đánh địch. Hai việc đều phải có người, có nhiều người.",
+        "- Người về quân sự: Tổ chức bộ đội (tự vệ, dân quân); Chỉ huy bộ đội (tự vệ, dân quân); Làm khí giới.",
+        "- Người về kinh tế: Tăng gia sản xuất (gạo, muối); Mua bán thủ công nghệ (vải,giấy ...); Vận tải.",
+        "- Người về chính trị: Tuyên truyền; Tổ chức; Huấn luyện; Động viên dân chúng."
+      ],
+      "table": null,
+      "source": "(Chỉ thị “Công việc khẩn cấp bảy giờ\", Hồ Chí Minh, Toàn tập, tập 4, Nxb Chính trị Quốc gia, Hà Nội, 2000, tr.432)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Đoạn tư liệu trên thể hiện tính chất và nội dung của hai nhiệm vụ chiến lược trong cuộc kháng chiến chống thực dân Pháp.",
+          "answer": "Đ"
+        },
+        {
+          "key": "b",
+          "text": "Việc chủ động xây dựng chế độ mới về mọi mặt sẽ tạo ra sức mạnh dân tộc để tiến hành cuộc kháng chiến trường kỳ.",
+          "answer": "Đ"
+        },
+        {
+          "key": "c",
+          "text": "Quan điểm chỉ đạo chiến lược của Đảng là tiến hành kháng chiến trước, kiến quốc sau để tập hợp được đông đảo nhân dân.",
+          "answer": "S"
+        },
+        {
+          "key": "d",
+          "text": "Sự vận dụng đúng đắn, sáng tạo lý luận Mác-Lênin về quy luật xây dựng đi đôi với bảo vệ Tổ quốc trong điều kiện chiến tranh.",
+          "answer": "Đ"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "intro": "Đọc đoạn tư liệu sau đây:",
+      "passage": [
+        "“Kế hoạch tiến công Việt Bắc được tướng Salan vạch ra và được Chính phủ Pháp phê duyệt tháng 7/1947. Chính phủ Pháp đã hoàn toàn cự tuyệt những cố gắng chấm dứt chiến tranh, vãn hồi hòa bình của Chính phủ và nhân dân Việt Nam. Cuộc gặp gỡ ở Thái Nguyên tháng 5/1947 là cuộc tiếp xúc ngoại giao cuối cùng giữa các đại diện Chính phủ Việt Nam dân chủ Cộng hòa và Chính phủ Pháp trước ngày Hội nghị Giơnevơ về Đông Dương khai mạc”."
+      ],
+      "table": null,
+      "source": "(Vũ Quang Hiển - Đoàn Thị Yến (Đồng CB), Chiến tranh nhân dân Việt Nam thời kỳ 1945 - 1954, Nxb Đại học Thái Nguyên, 2021, tr.83)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Để chuẩn bị cho Hội nghị Giơneno, đại diện Việt Nam và Pháp đã có nhiều cuộc gặp gỡ để chuẩn bị văn kiện hội nghị.",
+          "answer": "S"
+        },
+        {
+          "key": "b",
+          "text": "Kế hoạch đánh nhanh thắng nhanh lên Việt Bắc của Pháp bị thất bại bởi những đàm phán trên một trận ngoại giao.",
+          "answer": "S"
+        },
+        {
+          "key": "c",
+          "text": "Nhiều cuộc thương lượng giữa Việt Nam và Pháp diễn ra trước năm 1947 nhưng đều không đi đến kết qủa như mong muốn.",
+          "answer": "Đ"
+        },
+        {
+          "key": "d",
+          "text": "Chỉ có phía Việt Nam mang thiện chí, thành thật muốn chấm dứt chiến tranh với Pháp bằng con đường hòa bình.",
+          "answer": "Đ"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "intro": "Đọc đoạn tư liệu sau đây:",
+      "passage": [
+        "“Trong thư gửi Quốc hội và nhân dân Pháp (ngày 7/1/1947), Hồ Chí Minh viết: Thay mặt Chính phủ và nhân dân Việt Nam, tôi trịnh trọng tuyên bố cùng với nước Pháp rằng: Nhân dân Việt Nam không đấu tranh chống nước Pháp và nhân dân Pháp. Đối với nước Pháp và nhân dân Pháp, nhân dân Việt Nam vẫn thân thiện, tin cậy và khâm phục”."
+      ],
+      "table": null,
+      "source": "(Hồ Chí Minh, Toàn tập, Tập 5, Nxb Chính trị Quốc gia, 2000, tr.11)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Vấn đề của hai nước chỉ được giải quyết bằng con đường hoà bình vì có sự ủng hộ của nhân dân Pháp.",
+          "answer": "S"
+        },
+        {
+          "key": "b",
+          "text": "Thiện chí hòa binh của Việt Nam và mong muốn tạo dụng mối quan hệ tốt đẹp với nhân dân Pháp.",
+          "answer": "Đ"
+        },
+        {
+          "key": "c",
+          "text": "Khẳng định vai trò của chiến tranh nhân dân Việt Nam trong quá trình chống nhân dân Pháp.",
+          "answer": "S"
+        },
+        {
+          "key": "d",
+          "text": "Sự đoàn kết của nhân dân Việt Nam và nhân dân Pháp trong cuộc chiến đấu chống kẻ thù chung.",
+          "answer": "Đ"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "intro": "Đọc đoạn tư liệu sau đây:",
+      "passage": [
+        "“Để bảo đảm nguyên tắc cao nhất là “đánh chắc thắng”, cần chuyển phương châm tiêu diệt địch từ “đánh nhanh thắng nhanh” sang “đánh chắc tiến chắc”. Nay quyết định hoãn cuộc tiến công ra lệnh cho bộ đội trên toàn tuyến lui về địa điểm tập kết và kéo pháo ra. Công tác chính trị bảo đảm triệt để chấp hành mệnh lệnh lui quân như mệnh lệnh chiến đấu. Hậu cần chuyển sang chuẩn bị theo phương châm mới\","
+      ],
+      "table": null,
+      "source": "(Võ Nguyên Giáp, Điện Biên Phủ - Điểm hẹn lịch sử, Nxb Quân đội nhân dân, Hà Nội, 2001, tr.107-108)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Chủ trương tạm hoãn tiến công sẽ đảm bảo cho mục tiêu cao nhất là “đánh nhanh thắng nhanh” thắng lợi.",
+          "answer": "S"
+        },
+        {
+          "key": "b",
+          "text": "Cần chuyển từ “đánh nhanh, thắng nhanh” sang “đánh chắc, tiến chắc” để bảo đảm đánh chắc thắng.",
+          "answer": "Đ"
+        },
+        {
+          "key": "c",
+          "text": "Theo phương châm mới, cần kéo pháo ra khỏi vị trí để bố trí lại trận địa, bảo đảm thành công của chiến dịch.",
+          "answer": "Đ"
+        },
+        {
+          "key": "d",
+          "text": "Cần lui toàn bộ quân đội về hậu phương, thay đổi lực lượng để phục vụ phương châm mới của chiến dịch.",
+          "answer": "S"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "intro": "Đọc đoạn tư liệu sau đây:",
+      "passage": [
+        "“Lần đầu tiên trong lịch sử, một nước thuộc địa nhỏ yếu đã đánh thắng một nước thực dân hùng mạnh. Đó là một thắng lợi vẻ vang của nhân dân Việt Nam, đồng thời cũng là một thắng lợi vẻ vang của các lực lượng hoà bình, dân chủ và xã hội chủ nghĩa trên thế giới”."
+      ],
+      "table": null,
+      "source": "(Hồ Chí Minh, Toàn tập, Tập 12, Nxb Chính trị Quốc gia, Hà Nội, 2011, tr.410)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Thắng lợi của cuộc kháng chiến chống thực dân Pháp của nhân dân Việt Nam có ý nghĩa lịch sử to lớn.",
+          "answer": "Đ"
+        },
+        {
+          "key": "b",
+          "text": "Lần đầu tiên trong lịch sử, một nước thuộc địa đã tiêu diệt toàn bộ quân đội thực dân xâm lược nhà nghề.",
+          "answer": "S"
+        },
+        {
+          "key": "c",
+          "text": "Thắng lợi của cuộc kháng chiến chống Pháp của nhân dân Việt Nam cho thấy sức mạnh của một nước thuộc địa.",
+          "answer": "Đ"
+        },
+        {
+          "key": "d",
+          "text": "Thắng lợi của Việt Nam trong cuộc kháng chiến chống Pháp chính thức đánh đổ chủ nghĩa thực dân trên thế giới.",
+          "answer": "S"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "intro": "Đọc đoạn tư liệu sau đây:",
+      "passage": [
+        "“Thu - đông năm 1950, đáp lời kêu gọi của Chủ tịch Hồ Chí Minh và chấp hành mệnh lệnh của Bộ Tổng tư lệnh, các lực lượng vũ trang anh dũng chiến đấu trên mặt trận Biên giới, tiến công Đông Khê, tạo thời cơ đánh địch ngoài công sự, lần lượt tiêu diệt từng binh đoàn quân Pháp. Các lực lượng vũ trang và nhân dân cả nước tích cực hoạt động, phối hợp chặt chẽ và hiệu quả với mặt trận chính diện. Ở vùng sau lưng địch, phong trào chiến tranh du kích phát triển rộng khắp”."
+      ],
+      "table": null,
+      "source": "(Vũ Quang Hiển - Đoàn Thị Yến (Đồng CB), Chiến tranh nhân dân Việt Nam thời kỳ 1945 - 1954, Nxb Đại học Thái Nguyên, 2021, tr.169).",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Chủ tịch Hồ Chí Minh trực tiếp ra trận làm tổng chỉ huy và lãnh đạo Bộ tư lệnh chiến dịch Biên giới 1950.",
+          "answer": "S"
+        },
+        {
+          "key": "b",
+          "text": "Chiến trường chính và chiến trường phụ có sự phối hợp chặt chẽ của lực lượng chính trị và lực lượng vũ trang.",
+          "answer": "Đ"
+        },
+        {
+          "key": "c",
+          "text": "Lực lượng vũ trang đã mở màn với thắng lợi Đông Khê sau đó tiêu diệt toàn bộ sinh lực địch tại chiến trường.",
+          "answer": "S"
+        },
+        {
+          "key": "d",
+          "text": "Chiến tranh du kích là hình thức chiến tranh tiêu biểu làm nên thắng lợi từ vùng địch hậu đến chiến trường chính.",
+          "answer": "S"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "intro": "Đọc đoạn tư liệu sau:",
+      "passage": [
+        "“Chiến thắng Điện Biên Phủ là đỉnh cao của cuộc kháng chiến chống thực dân Pháp xâm lược, tạo cơ sở căn bản và quyết định chấm dứt sự đô hộ của thực dân Pháp ở ba nước Đông Dương, là chiến thắng của lòng yêu nước nồng nàn, ý chí bất khuất, kiên cường của dân tộc Việt Nam được hun đúc qua hàng nghìn năm lịch sử”."
+      ],
+      "table": null,
+      "source": "(Trích PGS.TS Vũ Trọng Lâm,“Chiến thắng Điện Biên Phủ - Bài học lịch sử và ý nghĩa đối với sự nghiệp đổi mới hiện nay”, Tạp chí Cộng sản, Chuyên mục Quốc phòng - an ninh - đối ngoại, ngày 6-5-2024.)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Năm 1954, nhân dân Việt Nam đã giành thắng lợi trong chiến dịch Điện Biên Phủ.",
+          "answer": "Đ"
+        },
+        {
+          "key": "b",
+          "text": "Chiến thắng Điện Biên Phủ của nhân dân Việt Nam đã làm thất bại kế hoạch Rơ-ve của Pháp.",
+          "answer": "S"
+        },
+        {
+          "key": "c",
+          "text": "Chiến thắng Điện Biên Phủ đã tác động tích cực đến phong trào giải phóng dân tộc trên thế giới.",
+          "answer": "Đ"
+        },
+        {
+          "key": "d",
+          "text": "Hiệp định Giơ-ne-vơ năm 1954 về Đông Dương được kí kết đã phát huy triệt để ý nghĩa của trận quyết chiến chiến lược trong cuộc kháng chiến chống thực dân Pháp của nhân dân Việt Nam.",
+          "answer": "S"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "intro": "Đọc đoạn tư liệu sau đây:",
+      "passage": [
+        "“Mùa xuân năm ngoái [năm 1975], nhân dân và quân đội ta đã giành được thắng lợi vĩ đại trong cuộc kháng chiến chống Mỹ, cứu nước bằng cuộc tổng tiến công và nổi dậy long trời lở đất, quét sạch chế độ thực dân mới của đế quốc Mỹ, giải phóng toàn bộ miền Nam Tổ quốc chúng ta. Thắng lợi đó kết thúc vẻ vang cuộc chiến tranh cứu nước và giữ nước kéo dài 30 năm kể từ Cách mạng tháng Tám năm 1945, chấm dứt vĩnh viễn ách thống trị 117 năm của chủ nghĩa đế quốc trên đất nước ta, hoàn thành cách mạng dân tộc dân chủ nhân dân trong cả nước, bảo vệ những thành quả cách mạng xã hội chủ nghĩa trên miền Bắc, mở ra kỉ nguyên phát triển rực rỡ của một nước Việt Nam hoàn toàn độc lập, tự do, thống nhất và xã hội chủ nghĩa”."
+      ],
+      "table": null,
+      "source": "(Đảng Cộng sản Việt Nam, Văn kiện Đảng toàn tập, Tập 37, NXB Chính trị Quốc gia, Hà Nội, 2004, tr.137)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Thắng lợi của kháng chiến chống Mỹ, cứu nước đã chấm dứt ách thống trị của chủ nghĩa thực dân, mở đầu công cuộc xây dựng chủ nghĩa xã hội ở Việt Nam.",
+          "answer": "S"
+        },
+        {
+          "key": "b",
+          "text": "Cuộc “tổng tiến công và nổi dậy long trời lở đất” đã kết thúc 30 năm chiến tranh cách mạng của Việt Nam trong thế kỉ XX, mở ra kỉ nguyên mới trong lịch sử dân tộc.",
+          "answer": "Đ"
+        },
+        {
+          "key": "c",
+          "text": "Các cuộc Tổng tiến công và nổi dậy của quân dân Việt Nam trong kháng chiến chống Mỹ, cứu nước đều kết hợp sức mạnh quân sự và chính trị của toàn dân tộc, góp phần bảo vệ miền Bắc.",
+          "answer": "Đ"
+        },
+        {
+          "key": "d",
+          "text": "Mùa xuân năm 1975, quân dân Việt Nam đã giành được thắng lợi trong cuộc kháng chiến chống Mỹ, cứu nước.",
+          "answer": "Đ"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "intro": "Cho đoạn tư liệu sau đây:",
+      "passage": [
+        "“Thắng lợi to lớn của cuộc Tổng tiến công Tết Mậu Thân năm 1968 đã làm nhụt ý chí xâm lược của quân Mỹ và làm đảo lộn thế chiến lược của chúng trên chiến trường. Đêm 31 - 3 - 1968, Tổng thống Mỹ B. Johnson buộc phải đơn phương tuyên bố chấm dứt vai trò chiến đấu trực tiếp của quân đội Mỹ trên chiến trường miền Nam và trao trả trách nhiệm cho quân đội Sài Gòn, ngừng toàn bộ hành động không quân và hải quân chống Việt Nam Dân chủ Cộng hòa, chấm dứt ném bom miền Bắc từ vĩ tuyến 20 trở ra và sẵn sàng cử đại diện đàm phán với phía Việt Nam Dân chủ Cộng hòa”."
+      ],
+      "table": null,
+      "source": "(Nguyễn Đình Luận, Bài học kết hợp “vừa đánh, vừa đàm” trong cuộc kháng chiến chống Mỹ, cứu nước, Tạp chí Cộng sản, số ra ngày 13/3/2023)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Tổng tiến công và nổi dậy Xuân 1968 làm đảo lộn thế chiến lược của Mỹ trên chiến trường, buộc Mỹ phải tuyên bố “Mỹ hóa” trở lại chiến tranh xâm lược.",
+          "answer": "S"
+        },
+        {
+          "key": "b",
+          "text": "Cuộc Tổng tiến công và nổi dậy Xuân 1968 là minh chứng cho nghệ thuật dùng thực lực quân sự để tạo thế mạnh trên mặt trận ngoại giao của cách mạng Việt Nam.",
+          "answer": "Đ"
+        },
+        {
+          "key": "c",
+          "text": "Những điều chỉnh của Tổng thống Johnson sau sự kiện Xuân Mậu Thân năm 1968 chứng tỏ Mỹ đã thừa nhận sự thất bại của chiến lược Chiến tranh cục bộ ở miền Nam Việt Nam.",
+          "answer": "Đ"
+        },
+        {
+          "key": "d",
+          "text": "Sự kiện đêm 31 - 3 - 1968 đánh dấu việc Mỹ bắt đầu xuống thang chiến tranh thông qua việc ngừng ném bom toàn miền Bắc Việt Nam.",
+          "answer": "S"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "intro": "Cho đoạn tư liệu sau đây:",
+      "passage": [
+        "“Đổi mới không phải là thay đổi mục tiêu xã hội chủ nghĩa mà là làm cho mục tiêu ấy được thực hiện có hiệu quả bằng những quan điểm đúng đắn về chủ nghĩa xã hội, những hình thức, bước đi và biện pháp thích hợp”"
+      ],
+      "table": null,
+      "source": "(Đảng Cộng sản Việt Nam, Nghị quyết Hội nghị lần thứ 6 Ban Chấp hành Trung ương Đảng (Khóa VI), ngày 29-3-1989, trích trong: Văn kiện Đảng, Toàn tập, Tập 49, NXB Chính trị Quốc gia, Hà Nội, 2006, tr. 968)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Đoạn tư liệu trên đề cập đến đường lối đổi mới của Đảng Cộng sản Việt Nam.",
+          "answer": "Đ"
+        },
+        {
+          "key": "b",
+          "text": "Đổi mới cần phải gắn liền với mục tiêu điều chỉnh mục tiêu xã hội chủ nghĩa.",
+          "answer": "S"
+        },
+        {
+          "key": "c",
+          "text": "Công cuộc đổi mới ở Việt Nam là phù hợp với xu thế hòa hoãn Đông - Tây.",
+          "answer": "Đ"
+        },
+        {
+          "key": "d",
+          "text": "Đường lối đổi mới là sự vận dụng sáng tạo chủ nghĩa Mac- Lenin vào thực tiễn Việt Nam",
+          "answer": "Đ"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "intro": "Cho bảng dữ kiện sau đây:",
+      "passage": [],
+      "table": [
+        [
+          "Thời gian",
+          "Sự kiện"
+        ],
+        [
+          "Đợt 1: từ ngày 13 – 3 đến ngày 17 – 3 – 1954",
+          "Quân ta tiến công cụm cứ điểm Him Lam và đồi Độc Lập, bức hàng cứ điểm Bản Kéo."
+        ],
+        [
+          "Đợt 2: từ ngày 30 – 3 đến ngày 26 – 4 – 1954",
+          "Quân ta tiến công các cứ điểm phía đông phân khu Trung tâm; tiến công và kiểm soát sân bay Mường Thanh, hạn chế việc tiếp viện của quân Pháp."
+        ],
+        [
+          "Đợt 3: từ ngày 1 – 5 đến ngày 7 – 5 – 1954",
+          "Quân ta đồng loạt tiến công phân khu Trung tâm và phân khu Nam. Đến 17 giờ 30 ngày 7 – 5, tướng Đờ Ca-xtơ-ri cùng toàn bộ Bộ Tham mưu của Pháp phải đầu hàng."
+        ]
+      ],
+      "source": "(Nguồn : Lịch sử biên niên Đảng Cộng sản Việt Nam, tập 3, tr.938-943, NXB Chính trị Quốc gia, năm 2008)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Bảng dữ liệu trên đề cập đến cuộc phản công đầu tiên của ta trong cuộc kháng chiến chống Pháp.",
+          "answer": "S"
+        },
+        {
+          "key": "b",
+          "text": "Bảng dữ liệu cho thấy quân và dân ta từng bước tiến công tiêu diệt làm chủ các cứ điểm của quân Pháp.",
+          "answer": "Đ"
+        },
+        {
+          "key": "c",
+          "text": "Chiến dịch Điện Biên Phủ đã đập tan hoàn toàn kế hoạch Na Va, tác động mạnh đến cuộc đấu tranh trên bàn ngoại giao của ta ở Hội nghị Giơ-ne-vơ.",
+          "answer": "Đ"
+        },
+        {
+          "key": "d",
+          "text": "Sau chiến thắng Điện Biên Phủ, miền Bắc được giải phóng, tiến lên xây dựng chủ nghĩa xã hội, tạo cơ sở để giải phóng hoàn toàn miền Nam.",
+          "answer": "Đ"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "intro": "Cho đoạn tư liệu sau đây:",
+      "passage": [
+        "“Nước Việt Nam là một, dân tộc Việt Nam là một!” Lịch sử Việt Nam mấy nghìn năm nay là lịch sử của một nước thống nhất, một đại gia đình dân tộc thống nhất, là lịch sử không ngừng đấu tranh đánh bại mọi thế lực xâm lược và chia cắt. Từ ngày đế quốc Mỹ áp đặt chủ nghĩa thực dân mới ở miền Nam, độc lập và thống nhất trở thành ý chí sắt đá, thành nguyện vọng thiêng liêng của đồng bào và chiến sĩ ta trong cuộc chiến đấu chống Mỹ, cứu nước. Thắng lợi vĩ đại mùa Xuân năm 1975 giành lại độc lập hoàn toàn cho Tổ quốc cũng đương nhiên khôi phục lại sự thống nhất nước nhà”."
+      ],
+      "table": null,
+      "source": "(Đảng Cộng sản Việt Nam, Văn kiện Đảng toàn tập, tập 37, NXB Chính trị Quốc gia, Hà Nội, 2004, tr.483)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Thắng lợi vĩ đại mùa Xuân năm 1975 đã kết thúc cuộc chiến tranh mang tính chất bảo vệ tổ quốc nhưng chủ yếu là một cuộc chiến tranh nhằm giải phóng dân tộc.",
+          "answer": "Đ"
+        },
+        {
+          "key": "b",
+          "text": "“Nước Việt Nam là một, dân tộc Việt Nam là một” đã phản ánh thống nhất đất nước là quy luật tồn tại và phát triển của dân tộc Việt Nam.",
+          "answer": "Đ"
+        },
+        {
+          "key": "c",
+          "text": "“Từ ngày đế quốc Mỹ áp đặt chủ nghĩa thực dân mới ở miền Nam” chứng tỏ Mỹ từ kẻ thù tiềm tàng đã trở thành kẻ thù trực tiếp của nhân dân Việt Nam.",
+          "answer": "Đ"
+        },
+        {
+          "key": "d",
+          "text": "Cuộc kháng chiến chống Mỹ, cứu nước (1954-1975) và Cách mạng tháng Tám năm 1945 ở Việt Nam đều là các cuộc chiến tranh giải phóng, góp phần xóa bỏ tình trạng chia cắt đất nước.",
+          "answer": "S"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "intro": "Cho đoạn tư liệu sau đây:",
+      "passage": [
+        "“Thắng lợi to lớn của cuộc Tổng tiến công Tết Mậu Thân năm 1968 đã làm nhụt ý chí xâm lược của quân Mỹ và làm đảo lộn thế chiến lược của chúng trên chiến trường. Đêm 31 - 3 - 1968, Tổng thống Mỹ B. Johnson buộc phải đơn phương tuyên bố chấm dứt vai trò chiến đấu trực tiếp của quân đội Mỹ trên chiến trường miền Nam và trao trả trách nhiệm cho quân đội Sài Gòn, ngừng toàn bộ hành động không quân và hải quân chống Việt Nam Dân chủ Cộng hòa, chấm dứt ném bom miền Bắc từ vĩ tuyến 20 trở ra và sẵn sàng cử đại diện đàm phán với phía Việt Nam Dân chủ Cộng hòa”."
+      ],
+      "table": null,
+      "source": "(Nguyễn Đình Luận, Bài học kết hợp “vừa đánh, vừa đàm” trong cuộc kháng chiến chống Mỹ, cứu nước, Tạp chí Cộng sản, số ra ngày 13/3/2023)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Tổng tiến công và nổi dậy Xuân 1968 làm đảo lộn thế chiến lược của Mỹ trên chiến trường, buộc Mỹ phải tuyên bố “Mỹ hóa” trở lại chiến tranh xâm lược.",
+          "answer": "S"
+        },
+        {
+          "key": "b",
+          "text": "Cuộc Tổng tiến công và nổi dậy Xuân 1968 là minh chứng cho nghệ thuật dùng thực lực quân sự để tạo thế mạnh trên mặt trận ngoại giao của cách mạng Việt Nam.",
+          "answer": "Đ"
+        },
+        {
+          "key": "c",
+          "text": "Những điều chỉnh của Tổng thống Johnson sau sự kiện Xuân Mậu Thân năm 1968 chứng tỏ Mỹ đã thừa nhận sự thất bại của chiến lược Chiến tranh cục bộ ở miền Nam Việt Nam.",
+          "answer": "Đ"
+        },
+        {
+          "key": "d",
+          "text": "Sự kiện đêm 31 - 3 - 1968 đánh dấu việc Mỹ bắt đầu xuống thang chiến tranh thông qua việc ngừng ném bom toàn miền Bắc Việt Nam.",
+          "answer": "S"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "intro": "Đọc đoạn tư liệu sau",
+      "passage": [
+        "“Theo nhận thức của chúng ta, kinh tế thị trường định hướng xã hội chủ nghĩa là nền kinh tế thị trường hiện đại, hội nhập quốc tế, vận hành đầy đủ, đồng bộ theo các quy luật của kinh tế thị trường, có sự quản lí của nhà nước pháp quyền xã hội chủ nghĩa, do Đảng Cộng sản Việt Nam lãnh đạo; bảo đảm định hướng xã hội chủ nghĩa, nhằm mục tiêu \"dân giàu, nước mạnh, dân chủ, công bằng, văn minh\"...\"."
+      ],
+      "table": null,
+      "source": "(Nguyễn Phú Trọng, Một số vấn đề lí luận và thực tiễn về chủ nghĩa xã hội và con đường đi lên chủ nghĩa xã hội ở Việt Nam, NXB Chính trị Quốc gia Sự thật, Hà Nội, 2022, tr.25-26)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Kinh tế thị trường là nền kinh tế kế hoạch hoá tập trung.",
+          "answer": "S"
+        },
+        {
+          "key": "b",
+          "text": "Nền kinh tế thị trường định hướng xã hội chủ nghĩa có sự quản lí của nhà nước pháp quyền xã hội chủ nghĩa.",
+          "answer": "Đ"
+        },
+        {
+          "key": "c",
+          "text": "Kinh tế thị trường định hướng xã hội chủ nghĩa là tất yếu và tiên tiến trên thế giới.",
+          "answer": "S"
+        },
+        {
+          "key": "d",
+          "text": "Phát triển nền kinh tế thị trường định hướng xã hội chủ nghĩa cần hướng đến mục tiêu “dân giàu, nước mạnh, dân chủ, công bằng, văn minh\".",
+          "answer": "Đ"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "intro": "Đọc đoạn tư liệu sau.",
+      "passage": [
+        "“Đại hội Đảng Cộng sản Việt Nam lần thứ VI của Đảng Cộng sản Việt Nam (Họp từ ngày 15 đến ngày 18 tháng 12 năm 1986 tại Hà Nội). Đại hội đã đánh giá tình hình đất nước, kiểm điểm sự lãnh đạo của Đảng,vai trò quản lí của Nhà nước trong thập niên đầu cả nước đi lên CNXH, từ đó xác định nhiệm vụ, mục tiêu của cách mạng trong thời kì đổi mới xây dựng đất nước theo định hướng XHCN. Đại hội đề ra nhiệm vụ chung cho cả chặng đường đầu cho thời kì đầu quá độ lên CNXH là toàn Đảng, toàn dân, toàn quân đoàn kết một lòng, quyết tâm đem hết tinh thần và lực lượng tiếp tục thực hiện thắng lợi hai nhiệm vụ chiến lược xây dựng thành công CNXH và bảo vệ tổ quốc Việt Nam XHCN”"
+      ],
+      "table": null,
+      "source": "(Văn kiện Đại hội đại biều toàn quốc lần thứ VI, Tr.37-38 và 40).",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Đại hội Đảng Cộng sản Việt Nam lần thứ VI của Đảng Cộng sản Việt Nam đề ra đường lối đổi mới cho đất nước.",
+          "answer": "Đ"
+        },
+        {
+          "key": "b",
+          "text": "Mục đích của công cuộc đổi mới là khắc phục những hạn yếu, yếu kém trong lãnh đạo của Đảng, đưa đất nước vượt qua khủng hoảng.",
+          "answer": "Đ"
+        },
+        {
+          "key": "c",
+          "text": "Đại hội Đảng lần thứ VI của Đảng xác định nhiệm vụ chung của thời kì đầu công cuộc đổi mới là xây dựng thành công CNXH.",
+          "answer": "S"
+        },
+        {
+          "key": "d",
+          "text": "Đại hội kêu gọi toàn Đảng, toàn dân, toàn quân đoàn kết thực hiện thắng lợi mục tiêu CNXH và bảo vệ tổ quốc.",
+          "answer": "Đ"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "intro": "Đọc đoạn tư liệu sau.",
+      "passage": [
+        "“ Đổi mới không phải là thay đổi mục tiêu xã hội chủ nghĩa mà làm cho mục tiêu ấy thực hiện có hiệu quả bằng những quan niệm đúng đắn về chủ nghĩa xã hội, những hình thức, bước đi và biện pháp phù hợp”."
+      ],
+      "table": null,
+      "source": "(Đảng cộng sản Việt Nam, Văn kiện Đảng toàn tập, Tập 49, NXB Chính trị quốc gia, 2006, tr.968)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Nội dung tư liệu đề cập đến đường lối chung về đổi mới của Đảng Cộng sản Việt Nam.",
+          "answer": "Đ"
+        },
+        {
+          "key": "b",
+          "text": "Đổi mới không thay đổi mục tiêu CNXH mà Đảng và Chủ tịch Hồ Chí Minh đã lựa chọn.",
+          "answer": "Đ"
+        },
+        {
+          "key": "c",
+          "text": "Mục tiêu của đổi mới là thay đổi về quan niệm, hình thức, bước đi, biện pháp phù hợp",
+          "answer": "S"
+        },
+        {
+          "key": "d",
+          "text": "“Đổi mới không phải là thay đổi mục tiêu xã hội chủ nghĩa” là quan điểm chỉ đạo xuyên suốt của Đảng Cộng sản Việt Nam trong công cuộc đổi mới từ 1986 đến nay.",
+          "answer": "Đ"
+        }
+      ]
+    }
+  ],
+  "part3": [
+    "- Bài 7: Cuộc kháng chiến chống thực dân Pháp (1945 – 1954).",
+    "+ Bối cảnh lịch sử (1945-1954).",
+    "+ Nguyên nhân thắng lợi và ý nghĩa lịch sử.",
+    "- Bài 8: Cuộc kháng chiến chống Mỹ, cứu nước (1954 – 1975).",
+    "+ Bối cảnh lịch sử (1954-1975).",
+    "+ Thắng lợi mang và ý nghĩa lịch sử tính bước ngoặt trong kháng chiến chống Mỹ 1954 -1975",
+    "+ Nguyên nhân thắng lợi và ý nghĩa lịch sử."
+  ]
+};
+
+</script>
+  <script>
+(() => {
+  const DATA = window.QUIZ_DATA;
+  const STORAGE_KEY = 'lich_su_12_quiz_state_v1';
+  const BOLD_NEGATIVE_IDS = new Set([23, 29, 32, 42, 43, 50]);
+
+  const defaultState = () => ({
+    tab: 'part1', // 'part1' | 'part2' | 'wrong' | 'part3'
+    viewMode: 'single', // 'single' | 'all'
+    shuffled: false,
+    p1Order: DATA.part1.map((q) => q.id),
+    p2Order: DATA.part2.map((q) => q.id),
+    p1Index: 0,
+    p2Index: 0,
+    p1Answers: {}, // { [id]: 'A'|'B'|'C'|'D' }
+    p2Answers: {}, // { [id]: { a?: 'Đ'|'S', b?: 'Đ'|'S', c?: 'Đ'|'S', d?: 'Đ'|'S' } }
+  });
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      const base = defaultState();
+      return {
+        ...base,
+        ...parsed,
+        p1Order: Array.isArray(parsed.p1Order) && parsed.p1Order.length === DATA.part1.length ? parsed.p1Order : base.p1Order,
+        p2Order: Array.isArray(parsed.p2Order) && parsed.p2Order.length === DATA.part2.length ? parsed.p2Order : base.p2Order,
+        p1Answers: parsed.p1Answers || {},
+        p2Answers: parsed.p2Answers || {},
+      };
+    } catch {
+      return defaultState();
+    }
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage errors on restricted file:// environments
+    }
+  }
+
+  const p1Map = Object.fromEntries(DATA.part1.map((q) => [q.id, q]));
+  const p2Map = Object.fromEntries(DATA.part2.map((q) => [q.id, q]));
+
+  // DOM refs
+  const elStatDone = document.getElementById('stat-done');
+  const elStatCorrect = document.getElementById('stat-correct');
+  const elStatWrong = document.getElementById('stat-wrong');
+  const elStatAccuracy = document.getElementById('stat-accuracy');
+  const elFillCorrect = document.getElementById('progress-fill-correct');
+  const elFillWrong = document.getElementById('progress-fill-wrong');
+
+  const elCountWrong = document.getElementById('count-wrong');
+  const elQuizControls = document.getElementById('quiz-controls');
+  const elBtnSingle = document.getElementById('btn-mode-single');
+  const elBtnAll = document.getElementById('btn-mode-all');
+  const elBtnShuffle = document.getElementById('btn-shuffle');
+  const elBtnResetAll = document.getElementById('btn-reset-all');
+
+  const elWorkspace = document.querySelector('.workspace');
+  const elNavPanel = document.getElementById('nav-panel');
+  const elNavTitle = document.getElementById('nav-panel-title');
+  const elNavSub = document.getElementById('nav-panel-sub');
+  const elNavGrid = document.getElementById('nav-grid');
+  const elShortcutHint = document.getElementById('shortcut-hint');
+  const elStage = document.getElementById('stage');
+  const tabButtons = Array.from(document.querySelectorAll('.tab[data-tab]'));
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function computeStats() {
+    const totalP1 = DATA.part1.length; // 89
+    const totalP2Items = DATA.part2.length * 4; // 68
+    const totalItems = totalP1 + totalP2Items; // 157
+
+    let done = 0;
+    let correct = 0;
+    let wrong = 0;
+    let wrongQuestionsCount = 0;
+
+    for (const q of DATA.part1) {
+      const chosen = state.p1Answers[q.id];
+      if (chosen) {
+        done++;
+        if (chosen === q.answer) {
+          correct++;
+        } else {
+          wrong++;
+          wrongQuestionsCount++;
+        }
+      }
+    }
+
+    for (const q of DATA.part2) {
+      const ansObj = state.p2Answers[q.id] || {};
+      let qHasWrong = false;
+      for (const st of q.statements) {
+        const chosen = ansObj[st.key];
+        if (chosen) {
+          done++;
+          if (chosen === st.answer) {
+            correct++;
+          } else {
+            wrong++;
+            qHasWrong = true;
+          }
+        }
+      }
+      if (qHasWrong) wrongQuestionsCount++;
+    }
+
+    return { totalItems, done, correct, wrong, wrongQuestionsCount };
+  }
+
+  function renderStats() {
+    const s = computeStats();
+    elStatDone.textContent = `${s.done}/${s.totalItems}`;
+    elStatCorrect.textContent = String(s.correct);
+    elStatWrong.textContent = String(s.wrong);
+    const pct = s.done > 0 ? Math.round((s.correct / s.done) * 100) : 0;
+    elStatAccuracy.textContent = `${pct}%`;
+
+    elFillCorrect.style.width = `${(s.correct / s.totalItems) * 100}%`;
+    elFillWrong.style.width = `${(s.wrong / s.totalItems) * 100}%`;
+    elCountWrong.textContent = String(s.wrongQuestionsCount);
+  }
+
+  function renderStemText(container, questionObj) {
+    const text = questionObj.question;
+    if (BOLD_NEGATIVE_IDS.has(questionObj.id)) {
+      const idx = text.indexOf('không');
+      if (idx !== -1) {
+        container.appendChild(document.createTextNode(text.slice(0, idx)));
+        const strong = document.createElement('strong');
+        strong.textContent = 'không';
+        container.appendChild(strong);
+        container.appendChild(document.createTextNode(text.slice(idx + 5)));
+        return;
+      }
+    }
+    container.appendChild(document.createTextNode(text));
+  }
+
+  function buildPart1Card(q, posIndex, totalCount) {
+    const chosen = state.p1Answers[q.id] || null;
+    const isAnswered = chosen !== null;
+    const isCorrect = isAnswered && chosen === q.answer;
+
+    const card = document.createElement('article');
+    card.className = 'q-card';
+    card.id = `p1-card-${q.id}`;
+    if (isAnswered) {
+      card.classList.add(isCorrect ? 'card-correct' : 'card-wrong');
+    }
+
+    // Head
+    const head = document.createElement('div');
+    head.className = 'q-head';
+
+    const badgeGroup = document.createElement('div');
+    badgeGroup.className = 'q-badge-group';
+
+    const qNum = document.createElement('span');
+    qNum.className = 'q-num';
+    qNum.textContent = `Câu ${q.id}`;
+    badgeGroup.appendChild(qNum);
+
+    if (posIndex !== null && totalCount !== null) {
+      const qPos = document.createElement('span');
+      qPos.className = 'q-pos';
+      qPos.textContent = `(${posIndex + 1}/${totalCount})`;
+      badgeGroup.appendChild(qPos);
+    }
+
+    const status = document.createElement('span');
+    status.className = 'q-status ' + (isAnswered ? (isCorrect ? 'correct' : 'wrong') : 'idle');
+    status.textContent = isAnswered ? (isCorrect ? '✓ Chính xác' : '✕ Chưa đúng') : 'Chưa trả lời';
+
+    head.appendChild(badgeGroup);
+    head.appendChild(status);
+    card.appendChild(head);
+
+    // Question stem
+    const stem = document.createElement('p');
+    stem.className = 'q-stem';
+    renderStemText(stem, q);
+    card.appendChild(stem);
+
+    // Options
+    const optList = document.createElement('div');
+    optList.className = 'options-list';
+
+    ['A', 'B', 'C', 'D'].forEach((letter) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn';
+      btn.disabled = isAnswered;
+
+      const main = document.createElement('div');
+      main.className = 'option-main';
+
+      const badge = document.createElement('span');
+      badge.className = 'opt-letter';
+      badge.textContent = letter;
+
+      const txt = document.createElement('span');
+      txt.className = 'opt-text';
+      txt.textContent = q.options[letter];
+
+      main.appendChild(badge);
+      main.appendChild(txt);
+      btn.appendChild(main);
+
+      if (isAnswered) {
+        if (letter === q.answer) {
+          btn.classList.add('is-correct');
+          const tag = document.createElement('span');
+          tag.className = 'opt-tag';
+          tag.textContent = chosen === letter ? '✓ Đúng' : '✓ Đáp án đúng';
+          btn.appendChild(tag);
+        } else if (letter === chosen) {
+          btn.classList.add('is-wrong');
+          const tag = document.createElement('span');
+          tag.className = 'opt-tag';
+          tag.textContent = '✕ Bạn chọn';
+          btn.appendChild(tag);
+        }
+      } else {
+        btn.addEventListener('click', () => {
+          state.p1Answers[q.id] = letter;
+          saveState();
+          renderAll();
+        });
+      }
+
+      optList.appendChild(btn);
+    });
+
+    card.appendChild(optList);
+
+    // Feedback banner
+    if (isAnswered) {
+      const fb = document.createElement('div');
+      fb.className = 'feedback-banner ' + (isCorrect ? 'fb-correct' : 'fb-wrong');
+
+      const fbText = document.createElement('div');
+      if (isCorrect) {
+        const b = document.createElement('strong');
+        b.textContent = 'Chính xác! ';
+        fbText.appendChild(b);
+        fbText.appendChild(document.createTextNode(`Đáp án đúng là ${q.answer}. ${q.options[q.answer]}`));
+      } else {
+        const b1 = document.createElement('strong');
+        b1.textContent = `Sai rồi! Bạn chọn ${chosen} — Đáp án đúng là: `;
+        const b2 = document.createElement('strong');
+        b2.textContent = `${q.answer}. ${q.options[q.answer]}`;
+        fbText.appendChild(b1);
+        fbText.appendChild(b2);
+      }
+
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'btn btn-ghost';
+      retryBtn.textContent = 'Làm lại câu này';
+      retryBtn.addEventListener('click', () => {
+        delete state.p1Answers[q.id];
+        saveState();
+        renderAll();
+      });
+
+      fb.appendChild(fbText);
+      fb.appendChild(retryBtn);
+      card.appendChild(fb);
+    }
+
+    return card;
+  }
+
+  function buildPart2Card(q, posIndex, totalCount) {
+    const ansObj = state.p2Answers[q.id] || {};
+    let answeredCount = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    for (const st of q.statements) {
+      if (ansObj[st.key]) {
+        answeredCount++;
+        if (ansObj[st.key] === st.answer) correctCount++;
+        else wrongCount++;
+      }
+    }
+
+    const card = document.createElement('article');
+    card.className = 'q-card';
+    card.id = `p2-card-${q.id}`;
+    if (answeredCount === 4 && wrongCount === 0) card.classList.add('card-correct');
+    else if (wrongCount > 0) card.classList.add('card-wrong');
+
+    // Head
+    const head = document.createElement('div');
+    head.className = 'q-head';
+
+    const badgeGroup = document.createElement('div');
+    badgeGroup.className = 'q-badge-group';
+
+    const qNum = document.createElement('span');
+    qNum.className = 'q-num';
+    qNum.textContent = `Phần II • Câu ${q.id}`;
+    badgeGroup.appendChild(qNum);
+
+    if (posIndex !== null && totalCount !== null) {
+      const qPos = document.createElement('span');
+      qPos.className = 'q-pos';
+      qPos.textContent = `(${posIndex + 1}/${totalCount})`;
+      badgeGroup.appendChild(qPos);
+    }
+
+    const status = document.createElement('span');
+    if (answeredCount === 0) {
+      status.className = 'q-status idle';
+      status.textContent = '0/4 ý đã chọn';
+    } else if (answeredCount === 4 && wrongCount === 0) {
+      status.className = 'q-status correct';
+      status.textContent = '✓ Đúng 4/4 ý';
+    } else if (wrongCount > 0) {
+      status.className = 'q-status wrong';
+      status.textContent = `Đúng ${correctCount}/${answeredCount} ý`;
+    } else {
+      status.className = 'q-status idle';
+      status.textContent = `Đúng ${correctCount}/${answeredCount} ý`;
+    }
+
+    head.appendChild(badgeGroup);
+    head.appendChild(status);
+    card.appendChild(head);
+
+    // Intro
+    const intro = document.createElement('p');
+    intro.className = 'p2-intro';
+    intro.textContent = q.intro;
+    card.appendChild(intro);
+
+    // Source Box (passage or table)
+    const box = document.createElement('blockquote');
+    box.className = 'source-box';
+
+    q.passage.forEach((pText) => {
+      const p = document.createElement('p');
+      p.textContent = pText;
+      box.appendChild(p);
+    });
+
+    if (q.table && q.table.length > 0) {
+      const wrap = document.createElement('div');
+      wrap.className = 'data-table-wrap';
+      const tbl = document.createElement('table');
+      tbl.className = 'data-table';
+      q.table.forEach((row, rIdx) => {
+        const tr = document.createElement('tr');
+        row.forEach((cell) => {
+          const td = document.createElement(rIdx === 0 ? 'th' : 'td');
+          td.textContent = cell;
+          tr.appendChild(td);
+        });
+        tbl.appendChild(tr);
+      });
+      wrap.appendChild(tbl);
+      box.appendChild(wrap);
+    }
+
+    if (q.source) {
+      const cite = document.createElement('p');
+      cite.className = 'source-cite';
+      cite.textContent = q.source;
+      box.appendChild(cite);
+    }
+
+    card.appendChild(box);
+
+    // Statements a/b/c/d
+    const stmtList = document.createElement('div');
+    stmtList.className = 'stmt-list';
+
+    q.statements.forEach((st) => {
+      const chosen = ansObj[st.key] || null;
+      const isAnswered = chosen !== null;
+      const isCorrect = isAnswered && chosen === st.answer;
+
+      const row = document.createElement('div');
+      row.className = 'stmt-row';
+      if (isAnswered) {
+        row.classList.add(isCorrect ? 'stmt-correct' : 'stmt-wrong');
+      }
+
+      const top = document.createElement('div');
+      top.className = 'stmt-top';
+
+      const textWrap = document.createElement('div');
+      textWrap.className = 'stmt-text-wrap';
+      const keyEl = document.createElement('span');
+      keyEl.className = 'stmt-key';
+      keyEl.textContent = `${st.key})`;
+      const stTxt = document.createElement('span');
+      stTxt.textContent = st.text;
+      textWrap.appendChild(keyEl);
+      textWrap.appendChild(stTxt);
+
+      const btns = document.createElement('div');
+      btns.className = 'tf-buttons';
+
+      [
+        { val: 'Đ', label: 'Đúng (Đ)' },
+        { val: 'S', label: 'Sai (S)' },
+      ].forEach(({ val, label }) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tf-btn';
+        b.disabled = isAnswered;
+
+        if (isAnswered) {
+          if (val === st.answer) {
+            b.classList.add('tf-is-correct');
+            b.textContent = `✓ ${label}`;
+          } else if (val === chosen) {
+            b.classList.add('tf-is-wrong');
+            b.textContent = `✕ ${label}`;
+          } else {
+            b.textContent = label;
+          }
+        } else {
+          b.textContent = label;
+          b.addEventListener('click', () => {
+            if (!state.p2Answers[q.id]) state.p2Answers[q.id] = {};
+            state.p2Answers[q.id][st.key] = val;
+            saveState();
+            renderAll();
+          });
+        }
+        btns.appendChild(b);
+      });
+
+      top.appendChild(textWrap);
+      top.appendChild(btns);
+      row.appendChild(top);
+
+      if (isAnswered) {
+        const fb = document.createElement('div');
+        fb.className = 'stmt-feedback ' + (isCorrect ? 'ok' : 'bad');
+        if (isCorrect) {
+          fb.textContent = `✓ Chính xác — Đáp án đúng là ${st.answer === 'Đ' ? 'Đúng (Đ)' : 'Sai (S)'}.`;
+        } else {
+          fb.appendChild(document.createTextNode(`✕ Chưa đúng (bạn chọn ${chosen === 'Đ' ? 'Đúng' : 'Sai'}). Đáp án đúng: `));
+          const pill = document.createElement('span');
+          pill.className = 'stmt-answer-pill';
+          pill.textContent = st.answer === 'Đ' ? 'Đúng (Đ)' : 'Sai (S)';
+          fb.appendChild(pill);
+        }
+        row.appendChild(fb);
+      }
+
+      stmtList.appendChild(row);
+    });
+
+    card.appendChild(stmtList);
+
+    if (answeredCount > 0) {
+      const footer = document.createElement('div');
+      footer.className = 'feedback-banner ' + (wrongCount === 0 && answeredCount === 4 ? 'fb-correct' : wrongCount > 0 ? 'fb-wrong' : '');
+      if (wrongCount === 0 && answeredCount < 4) {
+        footer.style.background = '#f8f5ee';
+        footer.style.border = '1px solid var(--border)';
+      }
+
+      const summary = document.createElement('div');
+      summary.textContent = `Tiến độ câu ${q.id}: Đã chọn ${answeredCount}/4 ý • Đúng ${correctCount} • Sai ${wrongCount}`;
+
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'btn btn-ghost';
+      retryBtn.textContent = 'Làm lại câu này';
+      retryBtn.addEventListener('click', () => {
+        delete state.p2Answers[q.id];
+        saveState();
+        renderAll();
+      });
+
+      footer.appendChild(summary);
+      footer.appendChild(retryBtn);
+      card.appendChild(footer);
+    }
+
+    return card;
+  }
+
+  function buildPager(idx, total, onMove) {
+    const pager = document.createElement('div');
+    pager.className = 'pager';
+
+    const left = document.createElement('div');
+    left.className = 'pager-actions';
+
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'btn';
+    prevBtn.textContent = '← Câu trước';
+    prevBtn.disabled = idx <= 0;
+    prevBtn.addEventListener('click', () => onMove(idx - 1));
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'btn btn-primary';
+    nextBtn.textContent = 'Câu tiếp theo →';
+    nextBtn.disabled = idx >= total - 1;
+    nextBtn.addEventListener('click', () => onMove(idx + 1));
+
+    left.appendChild(prevBtn);
+    left.appendChild(nextBtn);
+
+    const right = document.createElement('div');
+    right.className = 'pager-actions';
+
+    // Jump to next unanswered question button
+    const nextIdleBtn = document.createElement('button');
+    nextIdleBtn.type = 'button';
+    nextIdleBtn.className = 'btn';
+    nextIdleBtn.textContent = 'Đến câu chưa làm';
+    nextIdleBtn.addEventListener('click', () => {
+      if (state.tab === 'part1') {
+        const order = state.p1Order;
+        for (let step = 1; step <= order.length; step++) {
+          const cand = (idx + step) % order.length;
+          if (!state.p1Answers[order[cand]]) {
+            onMove(cand);
+            return;
+          }
+        }
+      } else if (state.tab === 'part2') {
+        const order = state.p2Order;
+        for (let step = 1; step <= order.length; step++) {
+          const cand = (idx + step) % order.length;
+          const ansObj = state.p2Answers[order[cand]] || {};
+          if (Object.keys(ansObj).length < 4) {
+            onMove(cand);
+            return;
+          }
+        }
+      }
+    });
+    right.appendChild(nextIdleBtn);
+
+    pager.appendChild(left);
+    pager.appendChild(right);
+    return pager;
+  }
+
+  function renderNavPanel() {
+    if (state.tab === 'wrong' || state.tab === 'part3') {
+      elNavPanel.style.display = 'none';
+      elWorkspace.classList.add('full-width');
+      return;
+    }
+
+    elNavPanel.style.display = '';
+    elWorkspace.classList.remove('full-width');
+    elNavGrid.innerHTML = '';
+
+    if (state.tab === 'part1') {
+      elNavGrid.className = 'nav-grid';
+      const doneP1 = Object.keys(state.p1Answers).length;
+      elNavTitle.textContent = 'Phần I (Câu 1–89)';
+      elNavSub.textContent = `${doneP1}/89 đã làm`;
+      elShortcutHint.style.display = state.viewMode === 'single' ? '' : 'none';
+
+      state.p1Order.forEach((qId, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-item';
+        btn.textContent = String(qId);
+
+        const chosen = state.p1Answers[qId];
+        if (chosen) {
+          btn.classList.add(chosen === p1Map[qId].answer ? 'status-correct' : 'status-wrong');
+        }
+        if (state.viewMode === 'single' && idx === state.p1Index) {
+          btn.classList.add('is-active');
+        }
+
+        btn.addEventListener('click', () => {
+          if (state.viewMode === 'single') {
+            state.p1Index = idx;
+            saveState();
+            renderAll();
+          } else {
+            const target = document.getElementById(`p1-card-${qId}`);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+        elNavGrid.appendChild(btn);
+      });
+    } else if (state.tab === 'part2') {
+      elNavGrid.className = 'nav-grid nav-grid-p2';
+      let doneP2 = 0;
+      state.p2Order.forEach((id) => {
+        if (Object.keys(state.p2Answers[id] || {}).length === 4) doneP2++;
+      });
+      elNavTitle.textContent = 'Phần II (Câu 1–17)';
+      elNavSub.textContent = `${doneP2}/17 hoàn thành`;
+      elShortcutHint.style.display = 'none';
+
+      state.p2Order.forEach((qId, idx) => {
+        const q = p2Map[qId];
+        const ansObj = state.p2Answers[qId] || {};
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-item';
+
+        const numSpan = document.createElement('span');
+        numSpan.textContent = `C${qId}`;
+        btn.appendChild(numSpan);
+
+        const dots = document.createElement('div');
+        dots.className = 'mini-dots';
+        let anyAns = 0;
+        let anyWrong = 0;
+        q.statements.forEach((st) => {
+          const d = document.createElement('span');
+          d.className = 'mini-dot';
+          if (ansObj[st.key]) {
+            anyAns++;
+            if (ansObj[st.key] === st.answer) {
+              d.classList.add('g');
+            } else {
+              d.classList.add('r');
+              anyWrong++;
+            }
+          }
+          dots.appendChild(d);
+        });
+        btn.appendChild(dots);
+
+        if (anyWrong > 0) btn.classList.add('status-wrong');
+        else if (anyAns === 4) btn.classList.add('status-correct');
+        else if (anyAns > 0) btn.classList.add('status-partial');
+
+        if (state.viewMode === 'single' && idx === state.p2Index) {
+          btn.classList.add('is-active');
+        }
+
+        btn.addEventListener('click', () => {
+          if (state.viewMode === 'single') {
+            state.p2Index = idx;
+            saveState();
+            renderAll();
+          } else {
+            const target = document.getElementById(`p2-card-${qId}`);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+        elNavGrid.appendChild(btn);
+      });
+    }
+  }
+
+  function renderStage() {
+    elStage.innerHTML = '';
+
+    if (state.tab === 'part1') {
+      if (state.viewMode === 'single') {
+        const qId = state.p1Order[state.p1Index];
+        const q = p1Map[qId];
+        elStage.appendChild(buildPart1Card(q, state.p1Index, state.p1Order.length));
+        elStage.appendChild(buildPager(state.p1Index, state.p1Order.length, (newIdx) => {
+          state.p1Index = newIdx;
+          saveState();
+          renderAll();
+        }));
+      } else {
+        state.p1Order.forEach((qId, idx) => {
+          elStage.appendChild(buildPart1Card(p1Map[qId], idx, state.p1Order.length));
+        });
+      }
+    } else if (state.tab === 'part2') {
+      if (state.viewMode === 'single') {
+        const qId = state.p2Order[state.p2Index];
+        const q = p2Map[qId];
+        elStage.appendChild(buildPart2Card(q, state.p2Index, state.p2Order.length));
+        elStage.appendChild(buildPager(state.p2Index, state.p2Order.length, (newIdx) => {
+          state.p2Index = newIdx;
+          saveState();
+          renderAll();
+        }));
+      } else {
+        state.p2Order.forEach((qId, idx) => {
+          elStage.appendChild(buildPart2Card(p2Map[qId], idx, state.p2Order.length));
+        });
+      }
+    } else if (state.tab === 'wrong') {
+      const wrongP1 = DATA.part1.filter((q) => {
+        const a = state.p1Answers[q.id];
+        return a && a !== q.answer;
+      });
+      const wrongP2 = DATA.part2.filter((q) => {
+        const ansObj = state.p2Answers[q.id] || {};
+        return q.statements.some((st) => ansObj[st.key] && ansObj[st.key] !== st.answer);
+      });
+
+      if (wrongP1.length === 0 && wrongP2.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-card';
+        const h3 = document.createElement('h3');
+        h3.textContent = 'Chưa có câu làm sai nào!';
+        const p = document.createElement('p');
+        p.textContent = 'Những câu bạn trả lời sai ở Phần I hoặc Phần II sẽ tự động gom về đây để tiện ôn lại.';
+        const goBtn = document.createElement('button');
+        goBtn.type = 'button';
+        goBtn.className = 'btn btn-primary';
+        goBtn.textContent = 'Quay lại làm Phần I';
+        goBtn.addEventListener('click', () => {
+          state.tab = 'part1';
+          saveState();
+          renderAll();
+        });
+        empty.appendChild(h3);
+        empty.appendChild(p);
+        empty.appendChild(goBtn);
+        elStage.appendChild(empty);
+        return;
+      }
+
+      const bar = document.createElement('div');
+      bar.className = 'section-bar';
+      const info = document.createElement('strong');
+      info.textContent = `Đang hiển thị ${wrongP1.length} câu Phần I và ${wrongP2.length} câu Phần II có đáp án sai`;
+      const retryAllWrong = document.createElement('button');
+      retryAllWrong.type = 'button';
+      retryAllWrong.className = 'btn btn-outline-danger';
+      retryAllWrong.textContent = 'Xóa trạng thái các câu sai để làm lại';
+      retryAllWrong.addEventListener('click', () => {
+        wrongP1.forEach((q) => delete state.p1Answers[q.id]);
+        wrongP2.forEach((q) => {
+          const ansObj = state.p2Answers[q.id];
+          if (!ansObj) return;
+          q.statements.forEach((st) => {
+            if (ansObj[st.key] && ansObj[st.key] !== st.answer) {
+              delete ansObj[st.key];
+            }
+          });
+        });
+        saveState();
+        renderAll();
+      });
+      bar.appendChild(info);
+      bar.appendChild(retryAllWrong);
+      elStage.appendChild(bar);
+
+      wrongP1.forEach((q) => elStage.appendChild(buildPart1Card(q, null, null)));
+      wrongP2.forEach((q) => elStage.appendChild(buildPart2Card(q, null, null)));
+    } else if (state.tab === 'part3') {
+      const card = document.createElement('article');
+      card.className = 'essay-card';
+
+      const h2 = document.createElement('h2');
+      h2.textContent = 'PHẦN III: TỰ LUẬN (3 ĐIỂM) — NỘI DUNG TRỌNG TÂM';
+      card.appendChild(h2);
+
+      let curTopic = null;
+      let curList = null;
+      DATA.part3.forEach((line) => {
+        if (line.startsWith('-')) {
+          curTopic = document.createElement('div');
+          curTopic.className = 'essay-topic';
+          const h3 = document.createElement('h3');
+          h3.textContent = line.replace(/^-\s*/, '');
+          curList = document.createElement('ul');
+          curTopic.appendChild(h3);
+          curTopic.appendChild(curList);
+          card.appendChild(curTopic);
+        } else if (curList) {
+          const li = document.createElement('li');
+          li.textContent = line.replace(/^\+\s*/, '');
+          curList.appendChild(li);
+        }
+      });
+
+      elStage.appendChild(card);
+    }
+  }
+
+  function renderControls() {
+    tabButtons.forEach((btn) => {
+      const active = btn.dataset.tab === state.tab;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    const showQuizControls = state.tab === 'part1' || state.tab === 'part2';
+    elQuizControls.style.display = showQuizControls ? '' : 'none';
+
+    elBtnSingle.classList.toggle('active', state.viewMode === 'single');
+    elBtnAll.classList.toggle('active', state.viewMode === 'all');
+    elBtnShuffle.classList.toggle('is-on', state.shuffled);
+    elBtnShuffle.textContent = state.shuffled ? 'Đã trộn (Về thứ tự gốc)' : 'Trộn câu hỏi';
+  }
+
+  function renderAll() {
+    renderStats();
+    renderControls();
+    renderNavPanel();
+    renderStage();
+  }
+
+  // Event listeners
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.tab = btn.dataset.tab;
+      saveState();
+      renderAll();
+    });
+  });
+
+  elBtnSingle.addEventListener('click', () => {
+    state.viewMode = 'single';
+    saveState();
+    renderAll();
+  });
+
+  elBtnAll.addEventListener('click', () => {
+    state.viewMode = 'all';
+    saveState();
+    renderAll();
+  });
+
+  elBtnShuffle.addEventListener('click', () => {
+    if (!state.shuffled) {
+      state.shuffled = true;
+      state.p1Order = shuffleArray(DATA.part1.map((q) => q.id));
+      state.p2Order = shuffleArray(DATA.part2.map((q) => q.id));
+      state.p1Index = 0;
+      state.p2Index = 0;
+    } else {
+      state.shuffled = false;
+      state.p1Order = DATA.part1.map((q) => q.id);
+      state.p2Order = DATA.part2.map((q) => q.id);
+      state.p1Index = 0;
+      state.p2Index = 0;
+    }
+    saveState();
+    renderAll();
+  });
+
+  elBtnResetAll.addEventListener('click', () => {
+    const s = computeStats();
+    if (s.done === 0) return;
+    if (!window.confirm('Bạn muốn xóa toàn bộ đáp án đã chọn và làm lại từ đầu?')) return;
+    state.p1Answers = {};
+    state.p2Answers = {};
+    state.p1Index = 0;
+    state.p2Index = 0;
+    saveState();
+    renderAll();
+  });
+
+  // Keyboard shortcuts in single-question mode
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+    if (state.viewMode !== 'single') return;
+
+    if (state.tab === 'part1') {
+      if (e.key === 'ArrowLeft' && state.p1Index > 0) {
+        e.preventDefault();
+        state.p1Index--;
+        saveState();
+        renderAll();
+        return;
+      }
+      if (e.key === 'ArrowRight' && state.p1Index < state.p1Order.length - 1) {
+        e.preventDefault();
+        state.p1Index++;
+        saveState();
+        renderAll();
+        return;
+      }
+      const keyMap = {
+        a: 'A', A: 'A', '1': 'A',
+        b: 'B', B: 'B', '2': 'B',
+        c: 'C', C: 'C', '3': 'C',
+        d: 'D', D: 'D', '4': 'D',
+      };
+      const letter = keyMap[e.key];
+      if (letter) {
+        const qId = state.p1Order[state.p1Index];
+        if (!state.p1Answers[qId]) {
+          state.p1Answers[qId] = letter;
+          saveState();
+          renderAll();
+        }
+      }
+    } else if (state.tab === 'part2') {
+      if (e.key === 'ArrowLeft' && state.p2Index > 0) {
+        e.preventDefault();
+        state.p2Index--;
+        saveState();
+        renderAll();
+      } else if (e.key === 'ArrowRight' && state.p2Index < state.p2Order.length - 1) {
+        e.preventDefault();
+        state.p2Index++;
+        saveState();
+        renderAll();
+      }
+    }
+  });
+
+  renderAll();
+})();
+
+</script>
+</body>
+</html>
